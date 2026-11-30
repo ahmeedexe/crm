@@ -1,0 +1,33 @@
+<!--meta title="Team" description="Team members, roles, quotas and invitations." active="team" page="team"-->
+{{> app-start}}
+<div class="page-head">
+  <div>
+    <p class="kicker mb-2"><span class="size-2 bg-accent-ink"></span>Organisation</p>
+    <h1 class="page-title">Team</h1>
+    <p class="mt-1 text-muted"><span data-member-count>8</span> members · 5 seats left on the Growth plan</p>
+  </div>
+  <button type="button" class="btn-primary" data-open="invite-modal">{{icon user-plus}}Invite people</button>
+</div>
+<ul class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 grid-cols-1" data-members></ul>
+
+<section class="card mt-6" aria-labelledby="roles-h">
+  <div class="card-head"><div><h2 id="roles-h" class="card-title">Roles &amp; permissions</h2><p class="text-[0.8125rem] text-muted">What each access level can do</p></div></div>
+  <div class="table-wrap"><table class="table">
+    <caption class="sr-only">Permissions by role</caption>
+    <thead><tr><th scope="col">Permission</th><th scope="col" class="text-center">Owner</th><th scope="col" class="text-center">Admin</th><th scope="col" class="text-center">Member</th><th scope="col" class="text-center">Viewer</th></tr></thead>
+    <tbody data-perms></tbody>
+  </table></div>
+</section>
+
+<dialog id="invite-modal" class="modal" aria-labelledby="inv-title">
+  <form data-invite-form novalidate>
+    <div class="modal-head"><div><h2 id="inv-title" class="text-lg font-semibold">Invite people</h2><p class="text-[0.875rem] text-muted">They get an email with a link to join.</p></div><button type="button" class="icon-btn-sm" data-close aria-label="Close">{{icon x}}</button></div>
+    <div class="modal-body grid gap-4">
+      <div><label class="label" for="iv-email">Email address</label><input id="iv-email" type="email" class="input" required placeholder="name@fernwick.example"><p class="err" id="iv-email-err" data-error-for="iv-email" hidden></p></div>
+      <div><label class="label" for="iv-name">Full name</label><input type="text" id="iv-name" class="input" required><p class="err" id="iv-name-err" data-error-for="iv-name" hidden></p></div>
+      <div><label class="label" for="iv-role">Access</label><select id="iv-role" class="select"><option>Member</option><option>Admin</option><option>Viewer</option></select></div>
+    </div>
+    <div class="modal-foot"><button type="button" class="btn-outline" data-close>Cancel</button><button type="submit" class="btn-primary">Send invite</button></div>
+  </form>
+</dialog>
+{{> app-end}}

@@ -1,0 +1,62 @@
+<!--meta title="Calendar" description="Month and week calendar of calls, meetings, demos and deadlines." active="calendar" page="calendar"-->
+{{> app-start}}
+<div class="page-head">
+  <div>
+    <p class="kicker mb-2"><span class="size-2 bg-accent-ink"></span>Workspace</p>
+    <h1 class="page-title" data-cal-title>Calendar</h1>
+  </div>
+  <div class="flex flex-wrap items-center gap-2">
+    <div class="flex items-center gap-1">
+      <button type="button" class="btn-outline btn-sm" data-cal-today>Today</button>
+      <button type="button" class="icon-btn" data-cal-prev aria-label="Previous">{{icon chevron-left}}</button>
+      <button type="button" class="icon-btn" data-cal-next aria-label="Next">{{icon chevron-right}}</button>
+    </div>
+    <div class="seg" role="group" aria-label="Calendar view">
+      <button type="button" aria-pressed="true" data-cal-view="month">Month</button>
+      <button type="button" aria-pressed="false" data-cal-view="week">Week</button>
+    </div>
+    <button type="button" class="btn-primary" data-open="event-modal">{{icon plus}}New event</button>
+  </div>
+</div>
+<p class="sr-only" aria-live="polite" data-cal-live></p>
+<div class="grid gap-4 xl:grid-cols-[minmax(0,1fr)_300px] grid-cols-1">
+  <section class="card min-w-0 overflow-hidden" aria-label="Calendar grid">
+    <div class="overflow-x-auto scrollbar-thin" data-cal></div>
+  </section>
+  <aside class="space-y-4" aria-label="Agenda">
+    <section class="card" aria-labelledby="up-h">
+      <div class="card-head"><h2 id="up-h" class="card-title">Up next</h2></div>
+      <ol class="divide-y divide-rule" data-agenda></ol>
+    </section>
+    <section class="card card-pad" aria-labelledby="lg-h">
+      <h2 id="lg-h" class="kicker mb-3">Event types</h2>
+      <ul class="space-y-2 text-[0.875rem]">
+        <li class="flex items-center gap-2"><span class="sw bg-c4"></span>Calls</li>
+        <li class="flex items-center gap-2"><span class="sw bg-c1"></span>Meetings</li>
+        <li class="flex items-center gap-2"><span class="sw bg-c5"></span>Demos</li>
+        <li class="flex items-center gap-2"><span class="sw bg-c3"></span>Deadlines</li>
+      </ul>
+    </section>
+  </aside>
+</div>
+
+<dialog id="event-drawer" class="drawer" aria-labelledby="ev-title">
+  <div class="modal-head"><div><p class="kicker mb-1" data-ev-type>Event</p><h2 id="ev-title" class="text-lg font-semibold" data-ev-title>Event</h2></div><button type="button" class="icon-btn-sm" data-close aria-label="Close">{{icon x}}</button></div>
+  <div class="modal-body"><dl class="space-y-4 text-[0.875rem]" data-ev-body></dl></div>
+  <div class="modal-foot"><button type="button" class="btn-outline" data-ev-delete>{{icon trash-2}}Delete</button><button type="button" class="btn-primary" data-close>Done</button></div>
+</dialog>
+
+<dialog id="event-modal" class="modal" aria-labelledby="em-title">
+  <form data-event-form novalidate>
+    <div class="modal-head"><h2 id="em-title" class="text-lg font-semibold">New event</h2><button type="button" class="icon-btn-sm" data-close aria-label="Close">{{icon x}}</button></div>
+    <div class="modal-body grid gap-4 sm:grid-cols-2 grid-cols-1">
+      <div class="sm:col-span-2"><label class="label" for="ev-name">Title</label><input type="text" id="ev-name" class="input" required><p class="err" id="ev-name-err" data-error-for="ev-name" hidden></p></div>
+      <div><label class="label" for="ev-date">Date</label><input id="ev-date" type="date" class="input" required><p class="err" id="ev-date-err" data-error-for="ev-date" hidden></p></div>
+      <div><label class="label" for="ev-time">Start time</label><input id="ev-time" type="time" class="input" value="10:00" required></div>
+      <div><label class="label" for="ev-kind">Type</label><select id="ev-kind" class="select"><option value="call">Call</option><option value="meeting">Meeting</option><option value="demo">Demo</option><option value="deadline">Deadline</option></select></div>
+      <div><label class="label" for="ev-dur">Duration</label><select id="ev-dur" class="select"><option value="30">30 min</option><option value="60" selected>1 hour</option><option value="90">90 min</option></select></div>
+    </div>
+    <div class="modal-foot"><button type="button" class="btn-outline" data-close>Cancel</button><button type="submit" class="btn-primary">Add event</button></div>
+  </form>
+</dialog>
+{{> app-end}}

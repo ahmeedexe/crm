@@ -1,0 +1,64 @@
+<!--meta title="Contacts" description="Search, filter, sort and bulk-edit every contact in the Fernwick CRM demo." active="contacts" page="contacts"-->
+{{> app-start}}
+<div class="page-head">
+  <div>
+    <p class="kicker mb-2"><span class="size-2 bg-accent-ink"></span>Sales</p>
+    <h1 class="page-title">Contacts</h1>
+    <p class="mt-1 text-muted"><span data-total>140</span> people across <span data-co-total>36</span> companies</p>
+  </div>
+  <div class="flex flex-wrap gap-2">
+    <button type="button" class="btn-outline" data-export>{{icon download}}Export CSV</button>
+    <button type="button" class="btn-primary" data-open="contact-modal">{{icon user-plus}}Add contact</button>
+  </div>
+</div>
+
+<div class="card">
+  <div class="flex flex-wrap items-center gap-2 border-b border-rule p-3 sm:p-4">
+    <div class="input-icon w-full sm:w-72">{{icon search}}<input type="search" class="input" placeholder="Search name, email or company" aria-label="Search contacts" data-search></div>
+    <label class="sr-only" for="f-status">Status</label>
+    <select id="f-status" class="select w-auto" data-filter="status"><option value="">All statuses</option><option>Lead</option><option>Qualified</option><option>Customer</option><option>Churned</option></select>
+    <label class="sr-only" for="f-owner">Owner</label>
+    <select id="f-owner" class="select w-auto" data-filter="owner"><option value="">All owners</option></select>
+    <label class="sr-only" for="f-source">Source</label>
+    <select id="f-source" class="select w-auto" data-filter="source"><option value="">All sources</option><option>Website</option><option>Referral</option><option>Outbound</option><option>Event</option><option>Partner</option><option>Webinar</option></select>
+    <button type="button" class="btn-ghost btn-sm ms-auto" data-clear hidden>{{icon x}}Clear filters</button>
+  </div>
+  <div class="flex flex-wrap items-center gap-3 border-b border-rule bg-accent/25 px-4 py-2.5 dark:bg-accent/8" data-bulk hidden>
+    <p class="text-[0.875rem] font-semibold"><span data-bulk-count>0</span> selected</p>
+    <div class="flex flex-wrap gap-2">
+      <div class="relative" data-dropdown>
+        <button type="button" class="btn-outline btn-sm" aria-expanded="false" aria-controls="assign-pop" data-dropdown-toggle>{{icon user-round-cog}}Assign owner</button>
+        <div id="assign-pop" class="pop start-0 end-auto" hidden data-assign-list></div>
+      </div>
+      <button type="button" class="btn-outline btn-sm" data-bulk-tag>{{icon tag}}Tag as VIP</button>
+      <button type="button" class="btn-outline btn-sm text-neg" data-open="delete-modal">{{icon trash-2}}Delete</button>
+    </div>
+    <button type="button" class="btn-ghost btn-sm ms-auto" data-bulk-clear>Clear selection</button>
+  </div>
+  <div data-table></div>
+</div>
+
+<dialog id="contact-modal" class="modal" aria-labelledby="cm-title">
+  <form data-contact-form novalidate>
+    <div class="modal-head"><div><h2 id="cm-title" class="text-lg font-semibold">Add contact</h2><p class="text-[0.875rem] text-muted">New contacts appear at the top of the list.</p></div><button type="button" class="icon-btn-sm" data-close aria-label="Close">{{icon x}}</button></div>
+    <div class="modal-body grid gap-4 sm:grid-cols-2 grid-cols-1">
+      <div><label class="label" for="cf-first">First name</label><input type="text" id="cf-first" name="first" class="input" required autocomplete="off"><p class="err" id="cf-first-err" data-error-for="cf-first" hidden></p></div>
+      <div><label class="label" for="cf-last">Last name</label><input type="text" id="cf-last" name="last" class="input" required autocomplete="off"><p class="err" id="cf-last-err" data-error-for="cf-last" hidden></p></div>
+      <div class="sm:col-span-2"><label class="label" for="cf-email">Email</label><input id="cf-email" name="email" type="email" class="input" required autocomplete="off" placeholder="name@company.example"><p class="err" id="cf-email-err" data-error-for="cf-email" hidden></p></div>
+      <div><label class="label" for="cf-company">Company</label><select id="cf-company" name="company" class="select" data-company-options></select></div>
+      <div><label class="label" for="cf-title">Job title</label><input type="text" id="cf-title" name="title" class="input" autocomplete="off"></div>
+      <div><label class="label" for="cf-status">Status</label><select id="cf-status" name="status" class="select"><option>Lead</option><option>Qualified</option><option>Customer</option></select></div>
+      <div><label class="label" for="cf-owner">Owner</label><select id="cf-owner" name="owner" class="select" data-owner-options></select></div>
+    </div>
+    <div class="modal-foot"><button type="button" class="btn-outline" data-close>Cancel</button><button type="submit" class="btn-primary">Save contact</button></div>
+  </form>
+</dialog>
+
+<dialog id="delete-modal" class="modal" aria-labelledby="del-title">
+  <div class="modal-body flex gap-4">
+    <span class="grid size-10 shrink-0 place-items-center rounded-full bg-neg/10 text-neg">{{icon triangle-alert}}</span>
+    <div><h2 id="del-title" class="text-lg font-semibold">Delete <span data-bulk-count>0</span> contacts?</h2><p class="mt-1 text-[0.875rem] text-muted">This removes them from the demo list until you reload the page. In your own app, wire this to your API.</p></div>
+  </div>
+  <div class="modal-foot"><button type="button" class="btn-outline" data-close>Cancel</button><button type="button" class="btn-danger" data-confirm-delete>Delete contacts</button></div>
+</dialog>
+{{> app-end}}

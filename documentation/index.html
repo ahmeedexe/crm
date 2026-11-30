@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fernwick CRM template · Documentation</title>
+  <meta name="description" content="How to set up, customise and build the Fernwick CRM admin dashboard HTML template.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/theme-init.js"></script>
+</head>
+<body class="bg-bg">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent">Skip to content</a>
+<div class="mx-auto grid max-w-[1200px] gap-10 px-5 py-10 lg:grid-cols-[230px_minmax(0,1fr)] lg:px-8">
+  <aside class="lg:sticky lg:top-8 lg:self-start">
+    <a href="../index.html" class="flex items-center gap-2.5"><svg class="size-8" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#c6ef62"/><path d="M16 26V11.5M16 15.5c-3.2-.2-5.6-2.1-6.6-5.3 3.3-.3 5.8 1.6 6.6 5.3Zm0 4.2c3.2-.2 5.6-2.1 6.6-5.3-3.3-.3-5.8 1.6-6.6 5.3Zm0-8.2c1.8-1.6 2.6-3.6 2.2-6-2.2 1.1-3 3.4-2.2 6Z" fill="none" stroke="#11302a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="font-serif text-2xl">Fernwick docs</span></a>
+    <nav class="mt-6" aria-label="Documentation">
+      <ol class="space-y-1 text-[0.875rem]">
+        <li><a class="block rounded-md px-2 py-1 text-muted hover:bg-sunk hover:text-fg" href="#start">1. Quick start</a></li>
+        <li><a class="block rounded-md px-2 py-1 text-muted hover:bg-sunk hover:text-fg" href="#files">2. Files</a></li>
+        <li><a class="block rounded-md px-2 py-1 text-muted hover:bg-sunk hover:text-fg" href="#pages">3. Pages</a></li>
+        <li><a class="block rounded-md px-2 py-1 text-muted hover:bg-sunk hover:text-fg" href="#build">4. Build tools</a></li>
+        <li><a class="block rounded-md px-2 py-1 text-muted hover:bg-sunk hover:text-fg" href="#theme">5. Colours, fonts, dark mode</a></li>
+        <li><a class="block rounded-md px-2 py-1 text-muted hover:bg-sunk hover:text-fg" href="#data">6. Demo data</a></li>
+        <li><a class="block rounded-md px-2 py-1 text-muted hover:bg-sunk hover:text-fg" href="#components">7. Components &amp; JS API</a></li>
+        <li><a class="block rounded-md px-2 py-1 text-muted hover:bg-sunk hover:text-fg" href="#a11y">8. Accessibility</a></li>
+        <li><a class="block rounded-md px-2 py-1 text-muted hover:bg-sunk hover:text-fg" href="#browsers">9. Browser support</a></li>
+        <li><a class="block rounded-md px-2 py-1 text-muted hover:bg-sunk hover:text-fg" href="#credits">10. Credits &amp; licences</a></li>
+      </ol>
+    </nav>
+  </aside>
+  <main id="main" class="min-w-0 space-y-14 text-[0.9375rem] leading-relaxed [&_code]:rounded [&_code]:bg-sunk [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.8125rem] [&_h2]:mb-4 [&_h2]:font-serif [&_h2]:text-3xl [&_h3]:mb-2 [&_h3]:mt-6 [&_h3]:font-semibold [&_p]:mb-3 [&_pre]:mb-4 [&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:border [&_pre]:border-rule [&_pre]:bg-surface [&_pre]:p-4 [&_pre]:font-mono [&_pre]:text-[0.8125rem] [&_pre_code]:bg-transparent [&_pre_code]:p-0">
+    <header>
+      <p class="kicker mb-3"><span class="size-2 bg-accent-ink"></span>Version 1.0.0</p>
+      <h1 class="font-serif text-5xl leading-tight">Fernwick CRM <em class="text-accent-ink">documentation</em></h1>
+      <p class="mt-3 max-w-2xl text-muted">Fernwick is a static HTML admin dashboard template for CRM and sales apps. It is built with Tailwind CSS v4 and plain JavaScript, with no framework and no runtime dependencies. All people, companies and numbers in the demo are fictional.</p>
+    </header>
+
+    <section id="start" aria-labelledby="h-start">
+      <h2 id="h-start">1. Quick start</h2>
+      <p>The package is ready to use as it is: the CSS is compiled and every page is built.</p>
+      <ol class="mb-3 list-decimal space-y-1 ps-6">
+        <li>Unzip the package.</li>
+        <li>Open <code>index.html</code> in a browser. Double-clicking works; a local server is better because some browsers limit features on <code>file://</code> pages.</li>
+        <li>To run a local server: <code>npx http-server . -p 8080</code> (Node.js 18 or later), then open <code>http://localhost:8080</code>.</li>
+      </ol>
+      <p>To edit the template, change the files in <code>src/</code> and rebuild (see <a class="font-semibold underline" href="#build">Build tools</a>). You can also edit the built HTML directly if you do not want a build step; just remember that a rebuild overwrites the built pages.</p>
+      <p>Every page includes <code>&lt;meta name="robots" content="noindex"&gt;</code> because an admin app should not appear in search results. Remove it from <code>src/partials/head.html</code> if you need indexing.</p>
+    </section>
+
+    <section id="files" aria-labelledby="h-files">
+      <h2 id="h-files">2. Files</h2>
+<pre><code>fernwick/
+├── *.html                 Built pages (open these)
+├── assets/
+│   ├── css/style.css      Compiled Tailwind CSS
+│   ├── js/                theme-init, data, icons, charts, app, pages
+│   ├── fonts/             Self-hosted WOFF2 fonts (OFL)
+│   └── img/favicon.svg
+├── src/
+│   ├── pages/             Page sources (one per page)
+│   ├── partials/          Shared parts: head, sidebar, topbar, app shell, auth layout
+│   ├── css/input.css      Tailwind entry: tokens, components, print and motion rules
+│   └── js/                JavaScript sources (copied to assets/js by the build)
+├── documentation/         This guide
+├── licenses/              Font and icon licences
+├── scripts/               QA scripts: screenshots, axe and end-to-end checks
+├── build.mjs              Page assembler
+└── package.json</code></pre>
+    </section>
+
+    <section id="pages" aria-labelledby="h-pages">
+      <h2 id="h-pages">3. Pages</h2>
+      <section class="overflow-x-auto rounded-xl border border-rule" tabindex="0" aria-label="Page list">
+        <table class="table">
+          <caption class="sr-only">Pages included</caption>
+          <thead><tr><th scope="col">File</th><th scope="col">What it shows</th></tr></thead>
+          <tbody>
+            <tr><td><code>index.html</code></td><td>Dashboard: KPIs with sparklines, revenue vs. target, pipeline by stage, deals closing soon, today’s tasks, lead sources, leaderboard, activity</td></tr>
+            <tr><td><code>contacts.html</code></td><td>Contacts table: search, filters, sort, pagination, bulk select (assign, tag, delete), CSV export, add contact modal</td></tr>
+            <tr><td><code>contact.html?id=c1</code></td><td>Contact profile: details, deals, lead score, timeline, notes, activities, log activity</td></tr>
+            <tr><td><code>companies.html</code></td><td>Companies as a table or cards, with filters</td></tr>
+            <tr><td><code>company.html?id=co1</code></td><td>Company profile: metrics, deals, people, history, health, invoices</td></tr>
+            <tr><td><code>deals.html</code></td><td>Pipeline board with drag and drop (mouse, touch and keyboard) and a table view; new deal drawer</td></tr>
+            <tr><td><code>deal.html?id=d1</code></td><td>Deal detail: stage tracker, figures, line items, notes, buying committee, files</td></tr>
+            <tr><td><code>tasks.html</code></td><td>Tasks grouped by due date, filters, quick add, completion, weekly progress</td></tr>
+            <tr><td><code>calendar.html</code></td><td>Month and week views, event drawer, new event modal, agenda</td></tr>
+            <tr><td><code>inbox.html</code></td><td>Mail client UI: folders, search, reading pane, star, archive, compose, reply</td></tr>
+            <tr><td><code>reports.html</code></td><td>Stacked revenue bars with target line, funnel, win rate, lead sources, sales cycle, rep performance, CSV export</td></tr>
+            <tr><td><code>invoices.html</code></td><td>Invoice list with status filter and totals</td></tr>
+            <tr><td><code>invoice.html?id=FW-2026-0160</code></td><td>Printable invoice (print styles hide the app shell)</td></tr>
+            <tr><td><code>team.html</code></td><td>Members, roles and permissions, invite modal</td></tr>
+            <tr><td><code>settings.html</code></td><td>Profile, workspace, notifications, billing and integrations (link to a section with <code>#billing</code> etc.)</td></tr>
+            <tr><td><code>login.html</code>, <code>signup.html</code>, <code>forgot-password.html</code></td><td>Authentication screens with validation</td></tr>
+            <tr><td><code>404.html</code></td><td>Not-found page</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <p class="mt-3">Detail pages read the record id from the URL. Without an id they show the first record.</p>
+    </section>
+
+    <section id="build" aria-labelledby="h-build">
+      <h2 id="h-build">4. Build tools</h2>
+      <p>You need Node.js 18 or later. Run <code>npm install</code> once, then:</p>
+      <section class="overflow-x-auto rounded-xl border border-rule" tabindex="0" aria-label="Build commands">
+        <table class="table">
+          <caption class="sr-only">npm scripts</caption>
+          <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>npm run build</code></td><td>Builds every page from <code>src/</code>, copies the JavaScript, writes <code>assets/js/icons.js</code> and compiles the CSS</td></tr>
+            <tr><td><code>npm run watch:css</code></td><td>Recompiles the CSS while you edit</td></tr>
+            <tr><td><code>npm run serve</code></td><td>Local server on port 8080</td></tr>
+            <tr><td><code>npm run validate</code></td><td>HTML checks with html-validate</td></tr>
+            <tr><td><code>npm run qa:axe</code></td><td>Accessibility checks (needs the server running)</td></tr>
+            <tr><td><code>npm run qa:e2e</code></td><td>Interaction tests in Chromium, Firefox and WebKit (run <code>npx playwright install</code> first)</td></tr>
+            <tr><td><code>npm run screenshots</code></td><td>Screenshots of every page in light, dark and mobile</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <h3>Page sources</h3>
+      <p>Each file in <code>src/pages/</code> starts with a meta comment, then includes partials:</p>
+<pre><code>&lt;!--meta title="Contacts" description="…" active="contacts" page="contacts"--&gt;
+{{&gt; app-start}}
+  … page content …
+{{&gt; app-end}}</code></pre>
+      <p><code>active</code> highlights the sidebar link with the same <code>data-nav</code>. <code>page</code> becomes <code>&lt;body data-page&gt;</code> and picks the script in <code>pages.js</code>. Icons are written as <code>{{icon name "classes"}}</code> using any <a class="underline" href="https://lucide.dev/icons/">Lucide</a> icon name.</p>
+      <h3>Icons in JavaScript</h3>
+      <p>JavaScript draws icons with <code>FW.ic("name")</code>. The build collects every name written as <code>ic("name")</code> or <code>icon: "name"</code>. If you pick a name at runtime, list it in a comment such as <code>/* @icons trophy mail */</code> so the build includes it. A missing icon prints a warning in the console.</p>
+    </section>
+
+    <section id="theme" aria-labelledby="h-theme">
+      <h2 id="h-theme">5. Colours, fonts, dark mode</h2>
+      <p>All colours are CSS variables at the top of <code>src/css/input.css</code>: <code>:root</code> for light, <code>.dark</code> for dark. Tailwind utilities such as <code>bg-surface</code>, <code>text-muted</code>, <code>border-rule</code> and <code>bg-brand</code> map to them, so changing a variable changes it everywhere.</p>
+<pre><code>:root {
+  --fw-brand: #173f34;   /* primary buttons, active states */
+  --fw-accent: #c6ef62;  /* highlight ("sprout" green) */
+  --fw-side: #11302a;    /* sidebar */
+  --fw-c1 … --fw-c6      /* chart series */
+}</code></pre>
+      <p>Fonts: Instrument Serif (headings and figures), Instrument Sans (interface) and JetBrains Mono (labels and numbers), all self-hosted in <code>assets/fonts/</code>.</p>
+      <p>Dark mode: the toggle in the top bar saves the choice in <code>localStorage</code>. To change the default, edit <code>DEFAULT_THEME</code> in <code>src/js/theme-init.js</code> (<code>"light"</code>, <code>"dark"</code> or <code>"system"</code>). The collapsed sidebar is remembered the same way.</p>
+    </section>
+
+    <section id="data" aria-labelledby="h-data">
+      <h2 id="h-data">6. Demo data</h2>
+      <p><code>assets/js/data.js</code> builds <code>window.FW_DATA</code>: team, companies, contacts, stages, deals, tasks, events, emails, invoices, notifications and monthly figures. It uses a fixed seed, so the demo looks the same on every load, and dates are relative to today.</p>
+      <p>Every name, company, email domain (<code>.example</code>) and phone number (555-01xx) is fictional. Changes you make in the demo are kept in memory. Deal stage moves and completed tasks are also saved in <code>localStorage</code>; <em>Settings → Workspace → Reset demo</em> clears them.</p>
+      <p>To connect a real backend, replace <code>data.js</code> with code that fills <code>FW_DATA</code> from your API before <code>pages.js</code> runs, or call your API inside the page functions in <code>pages.js</code>. There is no backend in this package: forms, sending, uploads and payments are demonstrations only.</p>
+    </section>
+
+    <section id="components" aria-labelledby="h-comp">
+      <h2 id="h-comp">7. Components &amp; JS API</h2>
+      <h3>CSS components</h3>
+      <p><code>card</code>, <code>card-head</code>, <code>btn-primary</code>, <code>btn-outline</code>, <code>btn-ghost</code>, <code>btn-accent</code>, <code>btn-danger</code>, <code>btn-sm</code>, <code>icon-btn</code>, <code>input</code>, <code>select</code>, <code>textarea</code>, <code>check</code>, <code>switch</code>, <code>badge</code> with <code>data-tone="pos|neg|warn|info|brand|muted"</code>, <code>tag</code>, <code>avatar</code> with <code>av-0 … av-7</code>, <code>seg</code> (segmented control), <code>tabs</code>/<code>tab</code>, <code>pop</code>/<code>menu-item</code>, <code>modal</code>, <code>drawer</code>, <code>toast</code>, <code>empty</code>, <code>progress</code>, <code>kpi-num</code>, <code>table</code>.</p>
+      <h3>Dialogs</h3>
+      <p>Modals and drawers are native <code>&lt;dialog&gt;</code> elements, which trap focus and close on Escape. Open one with a button that has <code>data-open="dialog-id"</code>; close it with <code>data-close</code>. From JavaScript: <code>FW.open("id")</code>, <code>FW.close("id")</code>.</p>
+      <h3>Toasts</h3>
+<pre><code>FW.toast("Deal saved", "circle-check");</code></pre>
+      <h3>Data table</h3>
+<pre><code>var table = FW.table({
+  root: document.querySelector("[data-table]"),
+  rows: FW.D.contacts, label: "Contacts", pageSize: 10, selectable: true, sort: "name",
+  search: function (row, q) { return row.name.toLowerCase().indexOf(q) &gt; -1; },
+  columns: [
+    { key: "name", label: "Name", sort: true },
+    { key: "score", label: "Score", sort: true, render: function (r) { return r.score; } }
+  ],
+  onSelect: function (ids) { /* show bulk actions */ }
+});
+table.setQuery("ava"); table.setFilter("status", "Customer");</code></pre>
+      <h3>Charts</h3>
+      <p><code>assets/js/charts.js</code> draws SVG charts with no library: <code>FWCharts.line</code>, <code>FWCharts.bars</code> (grouped or stacked, optional target line), <code>FWCharts.donut</code> and <code>FWCharts.spark</code>. Charts redraw on resize and theme change, show tooltips on hover and with the arrow keys, and include a hidden data table for screen readers.</p>
+<pre><code>FWCharts.line(el, {
+  labels: ["Jan", "Feb", "Mar"], caption: "Revenue",
+  series: [{ name: "Revenue", values: [120, 140, 165], area: true }],
+  format: FW.fmt.money
+});</code></pre>
+      <h3>Keyboard shortcuts</h3>
+      <p><kbd class="kbd">Ctrl</kbd>/<kbd class="kbd">⌘</kbd> + <kbd class="kbd">K</kbd> command palette · <kbd class="kbd">G</kbd> then <kbd class="kbd">D</kbd>, <kbd class="kbd">C</kbd>, <kbd class="kbd">P</kbd>, <kbd class="kbd">I</kbd>, <kbd class="kbd">T</kbd> or <kbd class="kbd">R</kbd> to jump · <kbd class="kbd">Shift</kbd> + <kbd class="kbd">D</kbd> dark theme · <kbd class="kbd">?</kbd> shortcut list.</p>
+    </section>
+
+    <section id="a11y" aria-labelledby="h-a11y">
+      <h2 id="h-a11y">8. Accessibility</h2>
+      <ul class="list-disc space-y-1 ps-6">
+        <li>Skip link, landmarks and one <code>h1</code> per page.</li>
+        <li>Visible focus styles, keyboard support for menus, tabs, dialogs, the command palette and charts.</li>
+        <li>The pipeline board works without a mouse: focus a card, press <kbd class="kbd">Space</kbd>, move with <kbd class="kbd">←</kbd> <kbd class="kbd">→</kbd>, press <kbd class="kbd">Space</kbd> to drop. Moves are announced to screen readers.</li>
+        <li>Sortable columns use <code>aria-sort</code>; live regions announce result counts and changes.</li>
+        <li>Animations are switched off when the system asks for reduced motion.</li>
+        <li>Checked with axe-core (WCAG 2.2 AA rules) in light and dark themes. Automated checks do not replace testing with real assistive technology.</li>
+      </ul>
+    </section>
+
+    <section id="browsers" aria-labelledby="h-browsers">
+      <h2 id="h-browsers">9. Browser support</h2>
+      <p>Current versions of Chrome, Edge, Firefox and Safari. Tested with Playwright in Chromium, Firefox and WebKit. Internet Explorer is not supported.</p>
+    </section>
+
+    <section id="credits" aria-labelledby="h-credits">
+      <h2 id="h-credits">10. Credits &amp; licences</h2>
+      <ul class="list-disc space-y-1 ps-6">
+        <li>Instrument Sans and Instrument Serif: SIL Open Font License 1.1 (<code>licenses/</code>)</li>
+        <li>JetBrains Mono: SIL Open Font License 1.1</li>
+        <li>Lucide icons: ISC License</li>
+        <li>Tailwind CSS: MIT License (build tool, not bundled at runtime)</li>
+      </ul>
+      <p class="mt-3">No stock photos are included. Avatars are initials, and the logo and illustrations are original SVG and CSS made for this template.</p>
+    </section>
+  </main>
+</div>
+</body>
+</html>

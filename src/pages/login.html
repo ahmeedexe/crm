@@ -1,0 +1,18 @@
+<!--meta title="Sign in" description="Sign in to the Fernwick CRM demo workspace." page="login"-->
+{{> auth-start}}
+<h1 class="font-serif text-[2.5rem] leading-tight">Welcome <em class="text-accent-ink">back.</em></h1>
+<p class="mt-2 text-muted">Sign in to pick up where your pipeline left off.</p>
+<form class="mt-8 grid gap-4" data-auth-form="index.html" novalidate>
+  <div><label class="label" for="l-email">Work email</label><input id="l-email" type="email" class="input py-2.5" required autocomplete="email" value="mara@fernwick.example"><p class="err" id="l-email-err" data-error-for="l-email" hidden></p></div>
+  <div>
+    <div class="flex items-center justify-between"><label class="label" for="l-pass">Password</label><a href="forgot-password.html" class="mb-1.5 text-[0.8125rem] font-semibold text-info hover:underline">Forgot password?</a></div>
+    <div class="relative"><input id="l-pass" type="password" class="input py-2.5 pe-11" required minlength="8" autocomplete="current-password" value="demo-password"><button type="button" class="icon-btn-sm absolute end-1 top-1/2 -translate-y-1/2" data-reveal="l-pass" aria-label="Show password" aria-pressed="false">{{icon eye}}</button></div>
+    <p class="err" id="l-pass-err" data-error-for="l-pass" hidden></p>
+  </div>
+  <label class="flex items-center gap-2 text-[0.875rem]"><input type="checkbox" class="check" checked>Keep me signed in for 30 days</label>
+  <button type="submit" class="btn-primary py-2.5">Sign in</button>
+  <div class="flex items-center gap-3 text-[0.75rem] uppercase tracking-wider text-muted"><span class="h-px flex-1 bg-rule"></span>or<span class="h-px flex-1 bg-rule"></span></div>
+  <button type="button" class="btn-outline py-2.5" data-fake="Single sign-on is a demo">{{icon key-round}}Continue with single sign-on</button>
+</form>
+<p class="mt-8 text-[0.875rem] text-muted">New to Fernwick? <a href="signup.html" class="font-semibold text-fg underline underline-offset-4">Create a workspace</a></p>
+{{> auth-end}}

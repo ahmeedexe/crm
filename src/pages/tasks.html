@@ -1,0 +1,57 @@
+<!--meta title="Tasks" description="Follow-ups and to-dos grouped by due date, with priorities and quick add." active="tasks" page="tasks"-->
+{{> app-start}}
+<div class="page-head">
+  <div>
+    <p class="kicker mb-2"><span class="size-2 bg-accent-ink"></span>Workspace</p>
+    <h1 class="page-title">Tasks</h1>
+    <p class="mt-1 text-muted"><span data-open-tasks>0</span> open · <span data-done-tasks>0</span> completed</p>
+  </div>
+  <button type="button" class="btn-primary" data-open="task-modal">{{icon plus}}New task</button>
+</div>
+
+<div class="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px] grid-cols-1">
+  <div class="card min-w-0">
+    <div class="flex flex-wrap items-center gap-2 border-b border-rule p-3 sm:p-4">
+      <div class="seg" role="group" aria-label="Show">
+        <button type="button" aria-pressed="true" data-scope="all">All</button>
+        <button type="button" aria-pressed="false" data-scope="mine">Assigned to me</button>
+        <button type="button" aria-pressed="false" data-scope="high">High priority</button>
+      </div>
+      <div class="input-icon ms-auto w-full sm:w-60">{{icon search}}<input type="search" class="input" placeholder="Filter tasks" aria-label="Filter tasks" data-search></div>
+    </div>
+    <form class="flex items-center gap-2 border-b border-rule px-4 py-3" data-quick-add novalidate>
+      {{icon circle-plus "size-5 text-muted"}}
+      <label for="quick-task" class="sr-only">Quick add a task due today</label>
+      <input type="text" id="quick-task" class="w-full bg-transparent py-1 text-[0.9375rem] outline-none placeholder:text-muted" placeholder="Quick add a task for today and press Enter" autocomplete="off">
+      <button type="submit" class="sr-only">Add task</button>
+    </form>
+    <div data-groups></div>
+  </div>
+  <aside class="space-y-4" aria-label="Task summary">
+    <section class="card card-pad" aria-labelledby="tw-h">
+      <h2 id="tw-h" class="kicker mb-3">This week</h2>
+      <p class="kpi-num" data-week-pct>0%</p>
+      <p class="mt-1 text-[0.875rem] text-muted">of this week’s tasks are done</p>
+      <div class="progress mt-4" role="progressbar" aria-label="Weekly completion" aria-valuemin="0" aria-valuemax="100" data-week-bar><span></span></div>
+    </section>
+    <section class="card card-pad" aria-labelledby="tb-h">
+      <h2 id="tb-h" class="kicker mb-3">By type</h2>
+      <ul class="space-y-2.5 text-[0.875rem]" data-by-type></ul>
+    </section>
+  </aside>
+</div>
+
+<dialog id="task-modal" class="modal" aria-labelledby="tm-title">
+  <form data-task-form novalidate>
+    <div class="modal-head"><h2 id="tm-title" class="text-lg font-semibold">New task</h2><button type="button" class="icon-btn-sm" data-close aria-label="Close">{{icon x}}</button></div>
+    <div class="modal-body grid gap-4 sm:grid-cols-2 grid-cols-1">
+      <div class="sm:col-span-2"><label class="label" for="tk-title">Task</label><input type="text" id="tk-title" class="input" required><p class="err" id="tk-title-err" data-error-for="tk-title" hidden></p></div>
+      <div><label class="label" for="tk-due">Due date</label><input id="tk-due" type="date" class="input" required><p class="err" id="tk-due-err" data-error-for="tk-due" hidden></p></div>
+      <div><label class="label" for="tk-pri">Priority</label><select id="tk-pri" class="select"><option>Low</option><option selected>Medium</option><option>High</option></select></div>
+      <div><label class="label" for="tk-type">Type</label><select id="tk-type" class="select"><option>To-do</option><option>Call</option><option>Email</option><option>Meeting</option></select></div>
+      <div><label class="label" for="tk-owner">Assignee</label><select id="tk-owner" class="select" data-owner-options></select></div>
+    </div>
+    <div class="modal-foot"><button type="button" class="btn-outline" data-close>Cancel</button><button type="submit" class="btn-primary">Add task</button></div>
+  </form>
+</dialog>
+{{> app-end}}

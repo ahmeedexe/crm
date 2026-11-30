@@ -1,0 +1,24 @@
+<!--meta title="Create your workspace" description="Create a Fernwick CRM demo workspace." page="signup"-->
+{{> auth-start}}
+<h1 class="font-serif text-[2.5rem] leading-tight">Start a <em class="text-accent-ink">workspace.</em></h1>
+<p class="mt-2 text-muted">Free for 14 days. No card needed in this demo.</p>
+<form class="mt-8 grid gap-4" data-auth-form="index.html" novalidate>
+  <div class="grid gap-4 sm:grid-cols-2 grid-cols-1">
+    <div><label class="label" for="s-name">Full name</label><input type="text" id="s-name" class="input py-2.5" required autocomplete="name"><p class="err" id="s-name-err" data-error-for="s-name" hidden></p></div>
+    <div><label class="label" for="s-company">Company</label><input type="text" id="s-company" class="input py-2.5" required autocomplete="organization"><p class="err" id="s-company-err" data-error-for="s-company" hidden></p></div>
+  </div>
+  <div><label class="label" for="s-email">Work email</label><input id="s-email" type="email" class="input py-2.5" required autocomplete="email"><p class="err" id="s-email-err" data-error-for="s-email" hidden></p></div>
+  <div>
+    <label class="label" for="s-pass">Password</label>
+    <div class="relative"><input id="s-pass" type="password" class="input py-2.5 pe-11" required minlength="8" autocomplete="new-password" aria-describedby="s-pass-hint"><button type="button" class="icon-btn-sm absolute end-1 top-1/2 -translate-y-1/2" data-reveal="s-pass" aria-label="Show password" aria-pressed="false">{{icon eye}}</button></div>
+    <div class="mt-2 grid grid-cols-4 gap-1" aria-hidden="true" data-strength><span class="h-1 rounded-full bg-sunk"></span><span class="h-1 rounded-full bg-sunk"></span><span class="h-1 rounded-full bg-sunk"></span><span class="h-1 rounded-full bg-sunk"></span></div>
+    <p class="hint" id="s-pass-hint" data-strength-label>At least 8 characters.</p>
+    <p class="err" id="s-pass-err" data-error-for="s-pass" hidden></p>
+  </div>
+  <div><label class="label" for="s-size">Team size</label><select id="s-size" class="select py-2.5"><option>Just me</option><option selected>2–10</option><option>11–50</option><option>51+</option></select></div>
+  <label class="flex items-start gap-2 text-[0.875rem]"><input id="s-terms" type="checkbox" class="check mt-0.5" required data-required="Please accept the terms to continue."><span>I agree to the terms of service and privacy policy.</span></label>
+  <p class="err -mt-2" id="s-terms-err" data-error-for="s-terms" hidden></p>
+  <button type="submit" class="btn-primary py-2.5">Create workspace</button>
+</form>
+<p class="mt-8 text-[0.875rem] text-muted">Already have an account? <a href="login.html" class="font-semibold text-fg underline underline-offset-4">Sign in</a></p>
+{{> auth-end}}

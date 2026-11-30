@@ -1,0 +1,33 @@
+{
+  "name": "fernwick-crm-template",
+  "version": "1.0.0",
+  "description": "Fernwick: CRM admin dashboard HTML template (Tailwind CSS v4, vanilla JS)",
+  "scripts": {
+    "build:html": "node build.mjs",
+    "build:css": "tailwindcss -i src/css/input.css -o assets/css/style.css --minify",
+    "build": "npm run build:html && npm run build:css",
+    "watch:css": "tailwindcss -i src/css/input.css -o assets/css/style.css --watch",
+    "validate": "html-validate *.html documentation/index.html",
+    "serve": "npx --yes http-server . -p 8080 -c-1",
+    "screenshots": "node scripts/screenshots.mjs",
+    "qa:axe": "node scripts/axe.mjs",
+    "qa:e2e": "node scripts/e2e.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "SEE LICENSE IN README.md",
+  "type": "commonjs",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource-variable/instrument-sans": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource/instrument-serif": "^5.3.0",
+    "@tailwindcss/cli": "^4.3.5",
+    "html-validate": "^11.24.0",
+    "lighthouse": "^13.6.0",
+    "lucide-static": "^1.84.0",
+    "playwright": "^1.65.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "private": true
+}

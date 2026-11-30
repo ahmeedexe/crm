@@ -1,0 +1,36 @@
+<!--meta title="Invoices" description="Invoice list with status filters, totals and search." active="invoices" page="invoices"-->
+{{> app-start}}
+<div class="page-head">
+  <div>
+    <p class="kicker mb-2"><span class="size-2 bg-accent-ink"></span>Billing</p>
+    <h1 class="page-title">Invoices</h1>
+  </div>
+  <button type="button" class="btn-primary" data-open="invoice-modal">{{icon file-plus-2}}New invoice</button>
+</div>
+<section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 grid-cols-1" aria-label="Billing summary" data-inv-kpis></section>
+<div class="card mt-4">
+  <div class="flex flex-wrap items-center gap-2 border-b border-rule p-3 sm:p-4">
+    <div class="seg" role="group" aria-label="Status" data-status-seg>
+      <button type="button" aria-pressed="true" data-status="">All</button>
+      <button type="button" aria-pressed="false" data-status="Paid">Paid</button>
+      <button type="button" aria-pressed="false" data-status="Pending">Pending</button>
+      <button type="button" aria-pressed="false" data-status="Overdue">Overdue</button>
+      <button type="button" aria-pressed="false" data-status="Draft">Draft</button>
+    </div>
+    <div class="input-icon ms-auto w-full sm:w-64">{{icon search}}<input type="search" class="input" placeholder="Search number or company" aria-label="Search invoices" data-search></div>
+  </div>
+  <div data-table></div>
+</div>
+
+<dialog id="invoice-modal" class="modal" aria-labelledby="im-title">
+  <form data-demo-form="Draft invoice created">
+    <div class="modal-head"><h2 id="im-title" class="text-lg font-semibold">New invoice</h2><button type="button" class="icon-btn-sm" data-close aria-label="Close">{{icon x}}</button></div>
+    <div class="modal-body grid gap-4 sm:grid-cols-2 grid-cols-1">
+      <div class="sm:col-span-2"><label class="label" for="in-co">Bill to</label><select id="in-co" class="select" data-company-options></select></div>
+      <div><label class="label" for="in-amount">Amount (USD)</label><input id="in-amount" type="number" class="input" min="1" required><p class="err" id="in-amount-err" data-error-for="in-amount" hidden></p></div>
+      <div><label class="label" for="in-terms">Terms</label><select id="in-terms" class="select"><option>Net 30</option><option>Net 15</option><option>Due on receipt</option></select></div>
+    </div>
+    <div class="modal-foot"><button type="button" class="btn-outline" data-close>Cancel</button><button type="submit" class="btn-primary">Create draft</button></div>
+  </form>
+</dialog>
+{{> app-end}}

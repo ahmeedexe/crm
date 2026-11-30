@@ -1,0 +1,78 @@
+<!--meta title="Contact" description="Contact profile with timeline, notes, activities and deals." active="contacts" page="contact"-->
+{{> app-start}}
+<nav aria-label="Breadcrumb" class="mb-4 text-[0.8125rem] text-muted"><ol class="flex items-center gap-1.5"><li><a href="contacts.html" class="hover:text-fg hover:underline">Contacts</a></li><li aria-hidden="true">/</li><li aria-current="page" class="text-fg" data-crumb>Contact</li></ol></nav>
+
+<section class="card overflow-hidden" aria-labelledby="c-name">
+  <div class="fern-lines h-24 bg-side sm:h-28"></div>
+  <div class="flex flex-wrap items-end gap-4 px-5 pb-5 sm:px-6">
+    <div class="-mt-10 rounded-full ring-4 ring-surface" data-c-avatar></div>
+    <div class="min-w-0 flex-1">
+      <h1 id="c-name" class="font-serif text-[2rem] leading-tight" data-c-name>Contact</h1>
+      <p class="text-muted" data-c-role></p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <a class="btn-outline" href="inbox.html" data-c-mail>{{icon mail}}Email</a>
+      <button type="button" class="btn-outline" data-call>{{icon phone}}Call</button>
+      <button type="button" class="btn-primary" data-open="log-modal">{{icon plus}}Log activity</button>
+    </div>
+  </div>
+</section>
+
+<div class="mt-4 grid gap-4 xl:grid-cols-[340px_minmax(0,1fr)] grid-cols-1">
+  <div class="space-y-4">
+    <section class="card card-pad" aria-labelledby="about-h">
+      <h2 id="about-h" class="kicker mb-4">About</h2>
+      <dl class="space-y-3 text-[0.875rem]" data-c-details></dl>
+    </section>
+    <section class="card" aria-labelledby="cdeals-h">
+      <div class="card-head"><h2 id="cdeals-h" class="card-title">Deals</h2><a href="deals.html?new=1" class="btn-ghost btn-sm">{{icon plus}}Add</a></div>
+      <ul class="divide-y divide-rule" data-c-deals></ul>
+    </section>
+    <section class="card card-pad" aria-labelledby="score-h">
+      <h2 id="score-h" class="kicker mb-3">Lead score</h2>
+      <div class="flex items-end gap-3"><p class="kpi-num" data-c-score>0</p><p class="pb-1 text-[0.8125rem] text-muted">out of 100</p></div>
+      <div class="progress mt-3" role="progressbar" aria-label="Lead score" aria-valuemin="0" aria-valuemax="100" data-c-score-bar><span></span></div>
+    </section>
+  </div>
+
+  <section class="card min-w-0" aria-label="Contact history">
+    <div class="tabs px-3 sm:px-4" role="tablist" aria-label="Contact sections" data-tabs>
+      <button type="button" class="tab" role="tab" id="tab-tl" aria-controls="panel-tl" aria-selected="true">{{icon history "size-4"}}Timeline</button>
+      <button type="button" class="tab" role="tab" id="tab-notes" aria-controls="panel-notes" aria-selected="false" tabindex="-1">{{icon notebook-pen "size-4"}}Notes</button>
+      <button type="button" class="tab" role="tab" id="tab-act" aria-controls="panel-act" aria-selected="false" tabindex="-1">{{icon list-checks "size-4"}}Activities</button>
+    </div>
+    <div id="panel-tl" role="tabpanel" aria-labelledby="tab-tl" class="p-5 sm:p-6" tabindex="0">
+      <ol class="tl" data-c-timeline></ol>
+    </div>
+    <div id="panel-notes" role="tabpanel" aria-labelledby="tab-notes" class="p-5 sm:p-6" hidden tabindex="0">
+      <form class="mb-6" data-note-form novalidate>
+        <label class="label" for="note-text">Add a note</label>
+        <textarea id="note-text" class="textarea" required placeholder="What did you learn? Mention a teammate with @"></textarea>
+        <p class="err" id="note-text-err" data-error-for="note-text" hidden></p>
+        <div class="mt-2 flex justify-end"><button type="submit" class="btn-primary btn-sm">{{icon send-horizontal}}Save note</button></div>
+      </form>
+      <ul class="space-y-3" data-c-notes></ul>
+    </div>
+    <div id="panel-act" role="tabpanel" aria-labelledby="tab-act" class="p-5 sm:p-6" hidden tabindex="0">
+      <ul class="divide-y divide-rule rounded-xl border border-rule" data-c-tasks></ul>
+    </div>
+  </section>
+</div>
+
+<dialog id="log-modal" class="modal" aria-labelledby="log-title">
+  <form data-log-form novalidate>
+    <div class="modal-head"><h2 id="log-title" class="text-lg font-semibold">Log activity</h2><button type="button" class="icon-btn-sm" data-close aria-label="Close">{{icon x}}</button></div>
+    <div class="modal-body grid gap-4">
+      <fieldset><legend class="label">Type</legend>
+        <div class="seg">
+          <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1.5 text-[0.8125rem] font-semibold text-muted has-checked:bg-raised has-checked:text-fg has-checked:shadow-sm has-focus-visible:ring-2 has-focus-visible:ring-info"><input type="radio" name="kind" value="call" class="sr-only" checked>{{icon phone "size-4"}}Call</label>
+          <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1.5 text-[0.8125rem] font-semibold text-muted has-checked:bg-raised has-checked:text-fg has-checked:shadow-sm has-focus-visible:ring-2 has-focus-visible:ring-info"><input type="radio" name="kind" value="meeting" class="sr-only">{{icon users "size-4"}}Meeting</label>
+          <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1.5 text-[0.8125rem] font-semibold text-muted has-checked:bg-raised has-checked:text-fg has-checked:shadow-sm has-focus-visible:ring-2 has-focus-visible:ring-info"><input type="radio" name="kind" value="email" class="sr-only">{{icon mail "size-4"}}Email</label>
+        </div>
+      </fieldset>
+      <div><label class="label" for="log-text">Summary</label><textarea id="log-text" class="textarea" required></textarea><p class="err" id="log-text-err" data-error-for="log-text" hidden></p></div>
+    </div>
+    <div class="modal-foot"><button type="button" class="btn-outline" data-close>Cancel</button><button type="submit" class="btn-primary">Log activity</button></div>
+  </form>
+</dialog>
+{{> app-end}}

@@ -1,0 +1,47 @@
+<header class="topbar">
+  <button type="button" class="icon-btn lg:hidden" data-sidebar-open aria-controls="sidebar" aria-expanded="false" aria-label="Open navigation">{{icon menu}}</button>
+  <button type="button" class="flex h-9 min-w-0 max-w-md flex-1 items-center gap-2.5 rounded-lg border border-rule bg-raised px-3 text-[0.875rem] text-muted transition-colors hover:border-rule-strong" data-cmdk-open aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K">
+    {{icon search "size-4 shrink-0"}}<span class="truncate"><span class="sm:hidden">Search</span><span class="hidden sm:inline">Search contacts, deals, pages…</span></span>
+    <span class="ms-auto hidden gap-1 sm:flex"><kbd class="kbd" data-mod-key>Ctrl</kbd><kbd class="kbd">K</kbd></span>
+  </button>
+  <div class="ms-auto flex shrink-0 items-center gap-0.5 sm:gap-1">
+    <div class="relative" data-dropdown>
+      <button type="button" class="btn-primary btn-sm hidden sm:inline-flex" aria-expanded="false" aria-controls="quick-add" data-dropdown-toggle>{{icon plus}}New</button>
+      <button type="button" class="icon-btn sm:hidden" aria-expanded="false" aria-controls="quick-add" data-dropdown-toggle aria-label="Create new">{{icon plus}}</button>
+      <div id="quick-add" class="pop" hidden>
+        <a class="menu-item" href="contacts.html?new=1">{{icon user-plus}}New contact</a>
+        <a class="menu-item" href="deals.html?new=1">{{icon circle-dollar-sign}}New deal</a>
+        <a class="menu-item" href="tasks.html?new=1">{{icon square-check-big}}New task</a>
+        <a class="menu-item" href="calendar.html?new=1">{{icon calendar-plus}}New event</a>
+        <a class="menu-item" href="invoices.html?new=1">{{icon file-plus-2}}New invoice</a>
+      </div>
+    </div>
+    <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch to dark theme">{{icon moon "size-[18px] dark:hidden"}}{{icon sun "hidden size-[18px] dark:block"}}</button>
+    <div class="relative" data-dropdown>
+      <button type="button" class="icon-btn" aria-expanded="false" aria-controls="notif-pop" data-dropdown-toggle aria-label="Notifications, 4 unread">{{icon bell}}<span class="absolute end-2 top-2 size-2 rounded-full bg-neg ring-2 ring-bg" data-notif-dot></span></button>
+      <div id="notif-pop" class="pop w-[min(380px,calc(100vw-2rem))] p-0" hidden>
+        <div class="flex items-center justify-between border-b border-rule px-4 py-3">
+          <p class="font-semibold">Notifications</p>
+          <button type="button" class="text-[0.8125rem] font-semibold text-info hover:underline" data-notif-readall>Mark all as read</button>
+        </div>
+        <ul class="max-h-96 overflow-y-auto scrollbar-thin" data-notif-list></ul>
+        <a href="settings.html#notifications" class="block border-t border-rule px-4 py-2.5 text-center text-[0.8125rem] font-semibold text-muted hover:text-fg">Notification settings</a>
+      </div>
+    </div>
+    <div class="relative" data-dropdown>
+      <button type="button" class="ms-1 flex items-center gap-2 rounded-full p-0.5 pe-2 hover:bg-sunk" aria-expanded="false" aria-controls="user-pop" data-dropdown-toggle>
+        <span class="avatar av-0">MO</span><span class="hidden text-start leading-tight md:block"><span class="block text-[0.8125rem] font-semibold">Mara Okafor</span><span class="block text-[0.75rem] text-muted">Head of Sales</span></span>{{icon chevron-down "hidden size-4 text-muted md:block"}}<span class="sr-only md:hidden">Account menu</span>
+      </button>
+      <div id="user-pop" class="pop" hidden>
+        <div class="px-2.5 py-2"><p class="text-[0.875rem] font-semibold">Mara Okafor</p><p class="text-[0.8125rem] text-muted">mara@fernwick.example</p></div>
+        <div class="menu-sep"></div>
+        <a class="menu-item" href="settings.html#profile">{{icon user-round}}Your profile</a>
+        <a class="menu-item" href="settings.html#workspace">{{icon settings-2}}Workspace settings</a>
+        <a class="menu-item" href="settings.html#billing">{{icon credit-card}}Billing</a>
+        <button type="button" class="menu-item" data-shortcuts-open>{{icon keyboard}}Keyboard shortcuts</button>
+        <div class="menu-sep"></div>
+        <a class="menu-item" href="login.html">{{icon log-out}}Sign out</a>
+      </div>
+    </div>
+  </div>
+</header>

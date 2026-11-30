@@ -1,0 +1,84 @@
+<!--meta title="Dashboard" description="Fernwick CRM dashboard: revenue, pipeline, deals closing soon, activity and tasks at a glance." active="dashboard" page="dashboard"-->
+{{> app-start}}
+<div class="page-head">
+  <div>
+    <p class="kicker mb-2"><span class="size-2 bg-accent-ink"></span><span data-today>Today</span></p>
+    <h1 class="page-title"><span data-greeting>Good morning</span>, <em>Mara</em></h1>
+    <p class="mt-2 max-w-xl text-muted">You have <strong class="font-semibold text-fg" data-due-count>9 tasks</strong> due today or overdue, and <strong class="font-semibold text-fg" data-closing-count>6 deals</strong> closing in the next two weeks.</p>
+  </div>
+  <div class="flex flex-wrap gap-2">
+    <div class="seg" role="group" aria-label="Date range">
+      <button type="button" aria-pressed="false" data-range="30">30 days</button>
+      <button type="button" aria-pressed="true" data-range="90">Quarter</button>
+      <button type="button" aria-pressed="false" data-range="365">Year</button>
+    </div>
+    <a href="deals.html?new=1" class="btn-primary">{{icon plus}}New deal</a>
+  </div>
+</div>
+
+<section aria-label="Key metrics" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 grid-cols-1" data-kpis></section>
+
+<div class="mt-4 grid gap-4 xl:grid-cols-3 grid-cols-1">
+  <section class="card xl:col-span-2" aria-labelledby="rev-title">
+    <div class="card-head">
+      <div>
+        <h2 id="rev-title" class="card-title">Revenue vs. target</h2>
+        <p class="text-[0.8125rem] text-muted">Closed-won revenue, last 12 months</p>
+      </div>
+      <div class="legend"><span><i class="sw bg-c1"></i>Revenue</span><span><i class="sw bg-c3"></i>Target</span></div>
+    </div>
+    <div class="px-3 pb-3 pt-4 sm:px-5"><div data-chart="revenue"></div></div>
+  </section>
+  <section class="card" aria-labelledby="pipe-title">
+    <div class="card-head">
+      <div>
+        <h2 id="pipe-title" class="card-title">Pipeline by stage</h2>
+        <p class="text-[0.8125rem] text-muted">Open deals, weighted by stage</p>
+      </div>
+      <a href="deals.html" class="btn-ghost btn-sm">Board{{icon arrow-right}}</a>
+    </div>
+    <ul class="space-y-4 p-5 sm:p-6" data-pipeline></ul>
+  </section>
+</div>
+
+<div class="mt-4 grid gap-4 xl:grid-cols-3 grid-cols-1">
+  <section class="card xl:col-span-2" aria-labelledby="closing-title">
+    <div class="card-head">
+      <h2 id="closing-title" class="card-title">Deals closing soon</h2>
+      <a href="deals.html?view=table" class="btn-ghost btn-sm">All deals{{icon arrow-right}}</a>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <caption class="sr-only">Open deals with the nearest close dates</caption>
+        <thead><tr><th scope="col">Deal</th><th scope="col">Stage</th><th scope="col">Owner</th><th scope="col" class="text-end">Value</th><th scope="col">Close date</th></tr></thead>
+        <tbody data-closing></tbody>
+      </table>
+    </div>
+  </section>
+  <section class="card flex flex-col" aria-labelledby="tasks-title">
+    <div class="card-head">
+      <h2 id="tasks-title" class="card-title">My tasks today</h2>
+      <a href="tasks.html" class="btn-ghost btn-sm">All tasks{{icon arrow-right}}</a>
+    </div>
+    <ul class="flex-1 divide-y divide-rule" data-today-tasks></ul>
+  </section>
+</div>
+
+<div class="mt-4 grid gap-4 lg:grid-cols-2 xl:grid-cols-3 grid-cols-1">
+  <section class="card" aria-labelledby="src-title">
+    <div class="card-head"><h2 id="src-title" class="card-title">Lead sources</h2><span class="text-[0.8125rem] text-muted">This quarter</span></div>
+    <div class="grid items-center gap-4 p-5 sm:grid-cols-2 sm:p-6 lg:grid-cols-1 2xl:grid-cols-2 grid-cols-1">
+      <div data-chart="sources"></div>
+      <ul class="space-y-2 text-[0.875rem]" data-sources></ul>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="board-title">
+    <div class="card-head"><h2 id="board-title" class="card-title">Leaderboard</h2><span class="text-[0.8125rem] text-muted">Won this quarter</span></div>
+    <ol class="divide-y divide-rule" data-leaders></ol>
+  </section>
+  <section class="card lg:col-span-2 xl:col-span-1" aria-labelledby="act-title">
+    <div class="card-head"><h2 id="act-title" class="card-title">Recent activity</h2><span class="badge" data-tone="pos">Live</span></div>
+    <ol class="tl m-5 sm:m-6" data-activity></ol>
+  </section>
+</div>
+{{> app-end}}

@@ -1,0 +1,49 @@
+<!--meta title="Deals" description="Drag-and-drop deal pipeline with a sortable table view." active="deals" page="deals"-->
+{{> app-start}}
+<div class="page-head">
+  <div>
+    <p class="kicker mb-2"><span class="size-2 bg-accent-ink"></span>Sales</p>
+    <h1 class="page-title">Deals <em>pipeline</em></h1>
+    <p class="mt-1 text-muted"><span data-open-total>$0</span> open across <span data-open-count>0</span> deals · <span data-weighted>$0</span> weighted</p>
+  </div>
+  <div class="flex flex-wrap gap-2">
+    <div class="seg" role="group" aria-label="View">
+      <button type="button" aria-pressed="true" data-view="board">{{icon square-kanban}}Board</button>
+      <button type="button" aria-pressed="false" data-view="table">{{icon rows-3}}Table</button>
+    </div>
+    <button type="button" class="btn-primary" data-open="deal-drawer">{{icon plus}}New deal</button>
+  </div>
+</div>
+
+<div class="mb-4 flex flex-wrap items-center gap-2">
+  <div class="input-icon w-full sm:w-64">{{icon search}}<input type="search" class="input" placeholder="Search deals" aria-label="Search deals" data-search></div>
+  <label class="sr-only" for="d-owner">Owner</label>
+  <select id="d-owner" class="select w-auto" data-owner><option value="">All owners</option></select>
+  <p class="ms-auto hidden text-[0.8125rem] text-muted lg:block">{{icon info "inline size-4 align-[-3px]"}} Drag cards between stages, or focus a card and press <kbd class="kbd">Space</kbd> then <kbd class="kbd">←</kbd> <kbd class="kbd">→</kbd>.</p>
+</div>
+
+<div data-board-view>
+  <div class="board" data-board></div>
+</div>
+<div class="card" data-table-view hidden><div data-table></div></div>
+
+<dialog id="deal-drawer" class="drawer" aria-labelledby="dd-title">
+  <form class="flex min-h-full flex-col" data-deal-form novalidate>
+    <div class="modal-head sticky top-0 z-10 bg-surface"><div><h2 id="dd-title" class="text-lg font-semibold">New deal</h2><p class="text-[0.875rem] text-muted">It will appear in the stage you choose.</p></div><button type="button" class="icon-btn-sm" data-close aria-label="Close">{{icon x}}</button></div>
+    <div class="modal-body grid flex-1 content-start gap-4">
+      <div><label class="label" for="nd-name">Deal name</label><input type="text" id="nd-name" class="input" required placeholder="e.g. Brightfold · Analytics add-on"><p class="err" id="nd-name-err" data-error-for="nd-name" hidden></p></div>
+      <div><label class="label" for="nd-company">Company</label><select id="nd-company" class="select" data-company-options></select></div>
+      <div class="grid gap-4 sm:grid-cols-2 grid-cols-1">
+        <div><label class="label" for="nd-value">Value (USD)</label><input id="nd-value" class="input" type="number" min="0" step="100" required value="12000"><p class="err" id="nd-value-err" data-error-for="nd-value" hidden></p></div>
+        <div><label class="label" for="nd-close">Expected close</label><input id="nd-close" class="input" type="date" required><p class="err" id="nd-close-err" data-error-for="nd-close" hidden></p></div>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2 grid-cols-1">
+        <div><label class="label" for="nd-stage">Stage</label><select id="nd-stage" class="select" data-stage-options></select></div>
+        <div><label class="label" for="nd-owner">Owner</label><select id="nd-owner" class="select" data-owner-options></select></div>
+      </div>
+      <div><label class="label" for="nd-notes">Notes</label><textarea id="nd-notes" class="textarea" placeholder="Context for the team"></textarea></div>
+    </div>
+    <div class="modal-foot sticky bottom-0"><button type="button" class="btn-outline" data-close>Cancel</button><button type="submit" class="btn-primary">Create deal</button></div>
+  </form>
+</dialog>
+{{> app-end}}

@@ -1,0 +1,39 @@
+<!--meta title="Inbox" description="Shared sales inbox linked to contacts, with folders, search, reading pane and compose." active="inbox" page="inbox"-->
+{{> app-start}}
+<h1 class="sr-only">Inbox</h1>
+<div class="card grid h-[calc(100dvh-8rem)] min-h-[560px] overflow-hidden lg:grid-cols-[220px_minmax(0,380px)_minmax(0,1fr)] grid-cols-1">
+  <nav class="hidden flex-col border-e border-rule p-3 lg:flex" aria-label="Mail folders">
+    <button type="button" class="btn-primary mb-4 w-full" data-open="compose">{{icon pen-line}}Compose</button>
+    <ul class="space-y-0.5" data-folders></ul>
+    <p class="kicker mt-6 px-3 pb-2">Labels</p>
+    <ul class="space-y-1 px-3 text-[0.875rem] text-muted">
+      <li class="flex items-center gap-2"><span class="dot bg-c1"></span>Renewal</li>
+      <li class="flex items-center gap-2"><span class="dot bg-c5"></span>Proposal</li>
+      <li class="flex items-center gap-2"><span class="dot bg-c4"></span>Support</li>
+    </ul>
+  </nav>
+  <section class="flex min-h-0 flex-col border-e border-rule" aria-label="Messages" data-list-pane>
+    <div class="flex items-center gap-2 border-b border-rule p-3">
+      <label class="sr-only" for="folder-mobile">Folder</label>
+      <select id="folder-mobile" class="select w-auto lg:hidden" data-folder-select></select>
+      <div class="input-icon flex-1">{{icon search}}<input type="search" class="input" placeholder="Search mail" aria-label="Search mail" data-search></div>
+      <button type="button" class="icon-btn lg:hidden" data-open="compose" aria-label="Compose">{{icon pen-line}}</button>
+    </div>
+    <div class="min-h-0 flex-1 overflow-y-auto scrollbar-thin" data-list></div>
+  </section>
+  <section class="hidden min-h-0 flex-col lg:flex" aria-label="Reading pane" data-read-pane tabindex="-1"></section>
+</div>
+
+<dialog id="compose" class="modal modal-lg" aria-labelledby="compose-title">
+  <form data-compose-form novalidate>
+    <div class="modal-head"><h2 id="compose-title" class="text-lg font-semibold">New message</h2><button type="button" class="icon-btn-sm" data-close aria-label="Close">{{icon x}}</button></div>
+    <div class="modal-body grid gap-4">
+      <div><label class="label" for="cm-to">To</label><input id="cm-to" type="email" class="input" required list="contact-emails" placeholder="name@company.example"><datalist id="contact-emails" data-email-list></datalist><p class="err" id="cm-to-err" data-error-for="cm-to" hidden></p></div>
+      <div><label class="label" for="cm-subj">Subject</label><input type="text" id="cm-subj" class="input" required><p class="err" id="cm-subj-err" data-error-for="cm-subj" hidden></p></div>
+      <div><label class="label" for="cm-body">Message</label><textarea id="cm-body" class="textarea min-h-40" required></textarea><p class="err" id="cm-body-err" data-error-for="cm-body" hidden></p></div>
+      <label class="flex items-center gap-2 text-[0.875rem]"><input type="checkbox" class="check" checked>Log this email on the contact’s timeline</label>
+    </div>
+    <div class="modal-foot"><button type="button" class="btn-outline" data-close>Discard</button><button type="submit" class="btn-primary">{{icon send-horizontal}}Send</button></div>
+  </form>
+</dialog>
+{{> app-end}}

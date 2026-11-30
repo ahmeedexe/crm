@@ -1,0 +1,34 @@
+{
+  "extends": [
+    "html-validate:recommended"
+  ],
+  "rules": {
+    "no-inline-style": [
+      "error",
+      {
+        "allowedProperties": [
+          "--w",
+          "--h"
+        ]
+      }
+    ],
+    "void-style": [
+      "error",
+      {
+        "style": "omit"
+      }
+    ],
+    "long-title": "off",
+    "no-redundant-role": "off",
+    "prefer-native-element": [
+      "error",
+      {
+        "exclude": [
+          "progressbar",
+          "combobox",
+          "listbox"
+        ]
+      }
+    ]
+  }
+}

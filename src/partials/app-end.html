@@ -1,0 +1,35 @@
+</main>
+</div>
+</div>
+<dialog id="cmdk" class="cmdk" aria-label="Command palette">
+  <div class="flex items-center gap-3 border-b border-rule px-4">
+    {{icon search "size-5 text-muted"}}
+    <input type="text" class="h-14 w-full bg-transparent text-[1rem] outline-none placeholder:text-muted" placeholder="Type a command or search…" aria-label="Search" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list" data-cmdk-input>
+    <kbd class="kbd">Esc</kbd>
+  </div>
+  <div id="cmdk-list" class="max-h-[min(420px,60vh)] overflow-y-auto p-2 scrollbar-thin" role="listbox" aria-label="Results" data-cmdk-list></div>
+  <div class="flex items-center gap-4 border-t border-rule bg-sunk/50 px-4 py-2 text-[0.75rem] text-muted"><span><kbd class="kbd">↑</kbd> <kbd class="kbd">↓</kbd> to move</span><span><kbd class="kbd">Enter</kbd> to open</span></div>
+</dialog>
+<dialog id="shortcuts" class="modal" aria-labelledby="shortcuts-title">
+  <div class="modal-head"><h2 id="shortcuts-title" class="text-lg font-semibold">Keyboard shortcuts</h2><button type="button" class="icon-btn-sm" data-close aria-label="Close">{{icon x}}</button></div>
+  <div class="modal-body">
+    <dl class="grid grid-cols-[1fr_auto] gap-x-6 gap-y-3 text-[0.875rem]">
+      <dt>Open the command palette</dt><dd><kbd class="kbd" data-mod-key>Ctrl</kbd> <kbd class="kbd">K</kbd></dd>
+      <dt>Go to the dashboard</dt><dd><kbd class="kbd">G</kbd> <kbd class="kbd">D</kbd></dd>
+      <dt>Go to contacts</dt><dd><kbd class="kbd">G</kbd> <kbd class="kbd">C</kbd></dd>
+      <dt>Go to deals</dt><dd><kbd class="kbd">G</kbd> <kbd class="kbd">P</kbd></dd>
+      <dt>Go to the inbox</dt><dd><kbd class="kbd">G</kbd> <kbd class="kbd">I</kbd></dd>
+      <dt>Toggle dark theme</dt><dd><kbd class="kbd">Shift</kbd> <kbd class="kbd">D</kbd></dd>
+      <dt>Show this list</dt><dd><kbd class="kbd">?</kbd></dd>
+    </dl>
+  </div>
+</dialog>
+<div class="toasts" role="status" aria-live="polite" data-toasts></div>
+<p class="sr-only" aria-live="assertive" data-announcer></p>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages.js"></script>
+</body>
+</html>

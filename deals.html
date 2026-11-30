@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deals · Fernwick CRM</title>
+  <meta name="description" content="Drag-and-drop deal pipeline with a sortable table view.">
+  <meta name="theme-color" content="#11302a">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/theme-init.js"></script>
+</head>
+
+<body data-page="deals" class="overflow-x-clip">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent">Skip to content</a>
+<div class="shell">
+<aside id="sidebar" class="sidebar" aria-label="Main">
+  <div class="flex h-16 items-center gap-2.5 px-5">
+    <a href="index.html" class="flex items-center gap-2.5 rounded-lg" aria-label="Fernwick CRM home">
+      <svg class="size-8 shrink-0" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="9" fill="#c6ef62"/><path d="M16 26V11.5M16 15.5c-3.2-.2-5.6-2.1-6.6-5.3 3.3-.3 5.8 1.6 6.6 5.3Zm0 4.2c3.2-.2 5.6-2.1 6.6-5.3-3.3-.3-5.8 1.6-6.6 5.3Zm0-8.2c1.8-1.6 2.6-3.6 2.2-6-2.2 1.1-3 3.4-2.2 6Z" fill="none" stroke="#11302a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+      <span class="sb-label font-serif text-[1.5rem] leading-none tracking-tight">Fernwick</span>
+    </a>
+    <button type="button" class="icon-btn ms-auto text-side-muted hover:bg-white/8 hover:text-side-fg lg:hidden" data-sidebar-close aria-label="Close navigation"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18"/> <path d="m6 6 12 12"/> </svg></button>
+  </div>
+  <nav class="flex-1 overflow-y-auto px-3 pb-4 scrollbar-thin" aria-label="Primary">
+    <p class="sb-heading">Workspace</p>
+    <ul class="space-y-0.5">
+      <li><a class="sb-link" href="index.html" data-nav="dashboard" title="Dashboard"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="7" height="9" x="3" y="3" rx="1"/> <rect width="7" height="5" x="14" y="3" rx="1"/> <rect width="7" height="9" x="14" y="12" rx="1"/> <rect width="7" height="5" x="3" y="16" rx="1"/> </svg><span class="sb-label">Dashboard</span></a></li>
+      <li><a class="sb-link" href="inbox.html" data-nav="inbox" title="Inbox"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/> <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/> </svg><span class="sb-label">Inbox</span><span class="sb-count" data-count="inbox">6<span class="sr-only"> unread</span></span></a></li>
+      <li><a class="sb-link" href="calendar.html" data-nav="calendar" title="Calendar"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3"/> <path d="M16 2v3"/> <rect x="3" y="3" width="18" height="18" rx="2"/> <path d="M3 9h18"/> <path d="M8 13h.01"/> <path d="M12 13h.01"/> <path d="M16 13h.01"/> <path d="M8 17h.01"/> <path d="M12 17h.01"/> <path d="M16 17h.01"/> </svg><span class="sb-label">Calendar</span></a></li>
+      <li><a class="sb-link" href="tasks.html" data-nav="tasks" title="Tasks"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13 5h8"/> <path d="M13 12h8"/> <path d="M13 19h8"/> <path d="m3 17 2 2 4-4"/> <path d="m3 7 2 2 4-4"/> </svg><span class="sb-label">Tasks</span><span class="sb-count" data-count="tasks">9<span class="sr-only"> open</span></span></a></li>
+    </ul>
+    <p class="sb-heading">Sales</p>
+    <ul class="space-y-0.5">
+      <li><a class="sb-link" href="contacts.html" data-nav="contacts" title="Contacts"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 2v2"/> <path d="M17.915 21a6 6 0 10-12 0"/> <path d="M8 2v2"/> <circle cx="12" cy="11" r="4"/> <rect x="3" y="3" width="18" height="18" rx="2"/> </svg><span class="sb-label">Contacts</span></a></li>
+      <li><a class="sb-link" href="companies.html" data-nav="companies" title="Companies"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 12h4"/> <path d="M10 8h4"/> <path d="M14 21v-3a2 2 0 0 0-4 0v3"/> <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/> <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/> </svg><span class="sb-label">Companies</span></a></li>
+      <li><a class="sb-link" href="deals.html" data-nav="deals" aria-current="page" title="Deals"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M8 7v7"/> <path d="M12 7v4"/> <path d="M16 7v9"/> </svg><span class="sb-label">Deals</span></a></li>
+      <li><a class="sb-link" href="invoices.html" data-nav="invoices" title="Invoices"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13 16H8"/> <path d="M14 8H8"/> <path d="M16 12H8"/> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/> </svg><span class="sb-label">Invoices</span></a></li>
+      <li><a class="sb-link" href="reports.html" data-nav="reports" title="Reports"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 3v16a2 2 0 0 0 2 2h16"/> <rect x="15" y="5" width="4" height="12" rx="1"/> <rect x="7" y="8" width="4" height="9" rx="1"/> </svg><span class="sb-label">Reports</span></a></li>
+    </ul>
+    <p class="sb-heading">Organisation</p>
+    <ul class="space-y-0.5">
+      <li><a class="sb-link" href="team.html" data-nav="team" title="Team"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 21a8 8 0 0 0-16 0"/> <circle cx="10" cy="8" r="5"/> <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/> </svg><span class="sb-label">Team</span></a></li>
+      <li><a class="sb-link" href="settings.html" data-nav="settings" title="Settings"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/> <circle cx="12" cy="12" r="3"/> </svg><span class="sb-label">Settings</span></a></li>
+    </ul>
+    <div class="sb-hide mt-6 rounded-xl border border-white/10 bg-side-2 p-4">
+      <p class="font-serif text-lg leading-tight">Q4 target <em class="text-accent">is in sight.</em></p>
+      <p class="mt-1 text-[0.8125rem] text-side-muted">$1.18M of $1.4M booked</p>
+      <div class="progress mt-3 bg-white/10" role="progressbar" aria-label="Q4 target progress" aria-valuenow="84" aria-valuemin="0" aria-valuemax="100"><span class="bg-accent!" style="--w: 84%"></span></div>
+    </div>
+  </nav>
+  <div class="border-t border-white/10 p-3">
+    <button type="button" class="sb-link w-full max-lg:hidden" data-sidebar-collapse aria-pressed="false" title="Collapse sidebar"><svg class="sb-collapse-icon transition-transform" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M9 3v18"/> <path d="m16 15-3-3 3-3"/> </svg><span class="sb-label">Collapse sidebar</span></button>
+  </div>
+</aside>
+<div class="sb-backdrop" data-sidebar-close hidden></div>
+
+<div class="min-w-0">
+<header class="topbar">
+  <button type="button" class="icon-btn lg:hidden" data-sidebar-open aria-controls="sidebar" aria-expanded="false" aria-label="Open navigation"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 5h16"/> <path d="M4 12h16"/> <path d="M4 19h16"/> </svg></button>
+  <button type="button" class="flex h-9 min-w-0 max-w-md flex-1 items-center gap-2.5 rounded-lg border border-rule bg-raised px-3 text-[0.875rem] text-muted transition-colors hover:border-rule-strong" data-cmdk-open aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K">
+    <svg class="size-4 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34"/> <circle cx="11" cy="11" r="8"/> </svg><span class="truncate"><span class="sm:hidden">Search</span><span class="hidden sm:inline">Search contacts, deals, pages…</span></span>
+    <span class="ms-auto hidden gap-1 sm:flex"><kbd class="kbd" data-mod-key>Ctrl</kbd><kbd class="kbd">K</kbd></span>
+  </button>
+  <div class="ms-auto flex shrink-0 items-center gap-0.5 sm:gap-1">
+    <div class="relative" data-dropdown>
+      <button type="button" class="btn-primary btn-sm hidden sm:inline-flex" aria-expanded="false" aria-controls="quick-add" data-dropdown-toggle><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14"/> <path d="M12 5v14"/> </svg>New</button>
+      <button type="button" class="icon-btn sm:hidden" aria-expanded="false" aria-controls="quick-add" data-dropdown-toggle aria-label="Create new"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14"/> <path d="M12 5v14"/> </svg></button>
+      <div id="quick-add" class="pop" hidden>
+        <a class="menu-item" href="contacts.html?new=1"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/> <circle cx="9" cy="7" r="4"/> <line x1="19" x2="19" y1="8" y2="14"/> <line x1="22" x2="16" y1="11" y2="11"/> </svg>New contact</a>
+        <a class="menu-item" href="deals.html?new=1"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10"/> <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/> <path d="M12 18V6"/> </svg>New deal</a>
+        <a class="menu-item" href="tasks.html?new=1"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344"/> <path d="m9 11 3 3L22 4"/> </svg>New task</a>
+        <a class="menu-item" href="calendar.html?new=1"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 18h6"/> <path d="M16 2v3"/> <path d="M19 15v6"/> <path d="M21 11.5V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h8.3"/> <path d="M3 9h18"/> <path d="M8 2v3"/> </svg>New event</a>
+        <a class="menu-item" href="invoices.html?new=1"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11.35 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v5.35"/> <path d="M14 2v5a1 1 0 0 0 1 1h5"/> <path d="M14 19h6"/> <path d="M17 16v6"/> </svg>New invoice</a>
+      </div>
+    </div>
+    <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch to dark theme"><svg class="size-[18px] dark:hidden" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/> </svg><svg class="hidden size-[18px] dark:block" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4"/> <path d="M12 2v2"/> <path d="M12 20v2"/> <path d="m4.93 4.93 1.41 1.41"/> <path d="m17.66 17.66 1.41 1.41"/> <path d="M2 12h2"/> <path d="M20 12h2"/> <path d="m6.34 17.66-1.41 1.41"/> <path d="m19.07 4.93-1.41 1.41"/> </svg></button>
+    <div class="relative" data-dropdown>
+      <button type="button" class="icon-btn" aria-expanded="false" aria-controls="notif-pop" data-dropdown-toggle aria-label="Notifications, 4 unread"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10.268 21a2 2 0 0 0 3.464 0"/> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/> </svg><span class="absolute end-2 top-2 size-2 rounded-full bg-neg ring-2 ring-bg" data-notif-dot></span></button>
+      <div id="notif-pop" class="pop w-[min(380px,calc(100vw-2rem))] p-0" hidden>
+        <div class="flex items-center justify-between border-b border-rule px-4 py-3">
+          <p class="font-semibold">Notifications</p>
+          <button type="button" class="text-[0.8125rem] font-semibold text-info hover:underline" data-notif-readall>Mark all as read</button>
+        </div>
+        <ul class="max-h-96 overflow-y-auto scrollbar-thin" data-notif-list></ul>
+        <a href="settings.html#notifications" class="block border-t border-rule px-4 py-2.5 text-center text-[0.8125rem] font-semibold text-muted hover:text-fg">Notification settings</a>
+      </div>
+    </div>
+    <div class="relative" data-dropdown>
+      <button type="button" class="ms-1 flex items-center gap-2 rounded-full p-0.5 pe-2 hover:bg-sunk" aria-expanded="false" aria-controls="user-pop" data-dropdown-toggle>
+        <span class="avatar av-0">MO</span><span class="hidden text-start leading-tight md:block"><span class="block text-[0.8125rem] font-semibold">Mara Okafor</span><span class="block text-[0.75rem] text-muted">Head of Sales</span></span><svg class="hidden size-4 text-muted md:block" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6"/> </svg><span class="sr-only md:hidden">Account menu</span>
+      </button>
+      <div id="user-pop" class="pop" hidden>
+        <div class="px-2.5 py-2"><p class="text-[0.875rem] font-semibold">Mara Okafor</p><p class="text-[0.8125rem] text-muted">mara@fernwick.example</p></div>
+        <div class="menu-sep"></div>
+        <a class="menu-item" href="settings.html#profile"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="8" r="5"/> <path d="M20 21a8 8 0 0 0-16 0"/> </svg>Your profile</a>
+        <a class="menu-item" href="settings.html#workspace"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 17H5"/> <path d="M19 7h-9"/> <circle cx="17" cy="17" r="3"/> <circle cx="7" cy="7" r="3"/> </svg>Workspace settings</a>
+        <a class="menu-item" href="settings.html#billing"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="14" x="2" y="5" rx="2"/> <line x1="2" x2="22" y1="10" y2="10"/> <path d="M6 14h2"/> </svg>Billing</a>
+        <button type="button" class="menu-item" data-shortcuts-open><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 8h.01"/> <path d="M12 12h.01"/> <path d="M14 8h.01"/> <path d="M16 12h.01"/> <path d="M18 8h.01"/> <path d="M6 8h.01"/> <path d="M7 16h10"/> <path d="M8 12h.01"/> <rect width="20" height="16" x="2" y="4" rx="2"/> </svg>Keyboard shortcuts</button>
+        <div class="menu-sep"></div>
+        <a class="menu-item" href="login.html"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m16 17 5-5-5-5"/> <path d="M21 12H9"/> <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/> </svg>Sign out</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="page" tabindex="-1">
+
+<div class="page-head">
+  <div>
+    <p class="kicker mb-2"><span class="size-2 bg-accent-ink"></span>Sales</p>
+    <h1 class="page-title">Deals <em>pipeline</em></h1>
+    <p class="mt-1 text-muted"><span data-open-total>$0</span> open across <span data-open-count>0</span> deals · <span data-weighted>$0</span> weighted</p>
+  </div>
+  <div class="flex flex-wrap gap-2">
+    <div class="seg" role="group" aria-label="View">
+      <button type="button" aria-pressed="true" data-view="board"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M8 7v7"/> <path d="M12 7v4"/> <path d="M16 7v9"/> </svg>Board</button>
+      <button type="button" aria-pressed="false" data-view="table"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M21 9H3"/> <path d="M21 15H3"/> </svg>Table</button>
+    </div>
+    <button type="button" class="btn-primary" data-open="deal-drawer"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14"/> <path d="M12 5v14"/> </svg>New deal</button>
+  </div>
+</div>
+
+<div class="mb-4 flex flex-wrap items-center gap-2">
+  <div class="input-icon w-full sm:w-64"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34"/> <circle cx="11" cy="11" r="8"/> </svg><input type="search" class="input" placeholder="Search deals" aria-label="Search deals" data-search></div>
+  <label class="sr-only" for="d-owner">Owner</label>
+  <select id="d-owner" class="select w-auto" data-owner><option value="">All owners</option></select>
+  <p class="ms-auto hidden text-[0.8125rem] text-muted lg:block"><svg class="inline size-4 align-[-3px]" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10"/> <path d="M12 16v-4"/> <path d="M12 8h.01"/> </svg> Drag cards between stages, or focus a card and press <kbd class="kbd">Space</kbd> then <kbd class="kbd">←</kbd> <kbd class="kbd">→</kbd>.</p>
+</div>
+
+<div data-board-view>
+  <div class="board" data-board></div>
+</div>
+<div class="card" data-table-view hidden><div data-table></div></div>
+
+<dialog id="deal-drawer" class="drawer" aria-labelledby="dd-title">
+  <form class="flex min-h-full flex-col" data-deal-form novalidate>
+    <div class="modal-head sticky top-0 z-10 bg-surface"><div><h2 id="dd-title" class="text-lg font-semibold">New deal</h2><p class="text-[0.875rem] text-muted">It will appear in the stage you choose.</p></div><button type="button" class="icon-btn-sm" data-close aria-label="Close"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18"/> <path d="m6 6 12 12"/> </svg></button></div>
+    <div class="modal-body grid flex-1 content-start gap-4">
+      <div><label class="label" for="nd-name">Deal name</label><input type="text" id="nd-name" class="input" required placeholder="e.g. Brightfold · Analytics add-on"><p class="err" id="nd-name-err" data-error-for="nd-name" hidden></p></div>
+      <div><label class="label" for="nd-company">Company</label><select id="nd-company" class="select" data-company-options></select></div>
+      <div class="grid gap-4 sm:grid-cols-2 grid-cols-1">
+        <div><label class="label" for="nd-value">Value (USD)</label><input id="nd-value" class="input" type="number" min="0" step="100" required value="12000"><p class="err" id="nd-value-err" data-error-for="nd-value" hidden></p></div>
+        <div><label class="label" for="nd-close">Expected close</label><input id="nd-close" class="input" type="date" required><p class="err" id="nd-close-err" data-error-for="nd-close" hidden></p></div>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2 grid-cols-1">
+        <div><label class="label" for="nd-stage">Stage</label><select id="nd-stage" class="select" data-stage-options></select></div>
+        <div><label class="label" for="nd-owner">Owner</label><select id="nd-owner" class="select" data-owner-options></select></div>
+      </div>
+      <div><label class="label" for="nd-notes">Notes</label><textarea id="nd-notes" class="textarea" placeholder="Context for the team"></textarea></div>
+    </div>
+    <div class="modal-foot sticky bottom-0"><button type="button" class="btn-outline" data-close>Cancel</button><button type="submit" class="btn-primary">Create deal</button></div>
+  </form>
+</dialog>
+</main>
+</div>
+</div>
+<dialog id="cmdk" class="cmdk" aria-label="Command palette">
+  <div class="flex items-center gap-3 border-b border-rule px-4">
+    <svg class="size-5 text-muted" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34"/> <circle cx="11" cy="11" r="8"/> </svg>
+    <input type="text" class="h-14 w-full bg-transparent text-[1rem] outline-none placeholder:text-muted" placeholder="Type a command or search…" aria-label="Search" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list" data-cmdk-input>
+    <kbd class="kbd">Esc</kbd>
+  </div>
+  <div id="cmdk-list" class="max-h-[min(420px,60vh)] overflow-y-auto p-2 scrollbar-thin" role="listbox" aria-label="Results" data-cmdk-list></div>
+  <div class="flex items-center gap-4 border-t border-rule bg-sunk/50 px-4 py-2 text-[0.75rem] text-muted"><span><kbd class="kbd">↑</kbd> <kbd class="kbd">↓</kbd> to move</span><span><kbd class="kbd">Enter</kbd> to open</span></div>
+</dialog>
+<dialog id="shortcuts" class="modal" aria-labelledby="shortcuts-title">
+  <div class="modal-head"><h2 id="shortcuts-title" class="text-lg font-semibold">Keyboard shortcuts</h2><button type="button" class="icon-btn-sm" data-close aria-label="Close"><svg class="size-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18"/> <path d="m6 6 12 12"/> </svg></button></div>
+  <div class="modal-body">
+    <dl class="grid grid-cols-[1fr_auto] gap-x-6 gap-y-3 text-[0.875rem]">
+      <dt>Open the command palette</dt><dd><kbd class="kbd" data-mod-key>Ctrl</kbd> <kbd class="kbd">K</kbd></dd>
+      <dt>Go to the dashboard</dt><dd><kbd class="kbd">G</kbd> <kbd class="kbd">D</kbd></dd>
+      <dt>Go to contacts</dt><dd><kbd class="kbd">G</kbd> <kbd class="kbd">C</kbd></dd>
+      <dt>Go to deals</dt><dd><kbd class="kbd">G</kbd> <kbd class="kbd">P</kbd></dd>
+      <dt>Go to the inbox</dt><dd><kbd class="kbd">G</kbd> <kbd class="kbd">I</kbd></dd>
+      <dt>Toggle dark theme</dt><dd><kbd class="kbd">Shift</kbd> <kbd class="kbd">D</kbd></dd>
+      <dt>Show this list</dt><dd><kbd class="kbd">?</kbd></dd>
+    </dl>
+  </div>
+</dialog>
+<div class="toasts" role="status" aria-live="polite" data-toasts></div>
+<p class="sr-only" aria-live="assertive" data-announcer></p>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages.js"></script>
+</body>
+</html>
+

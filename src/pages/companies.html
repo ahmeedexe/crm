@@ -1,0 +1,43 @@
+<!--meta title="Companies" description="Every account in the Fernwick CRM demo, with ARR, health and owner." active="companies" page="companies"-->
+{{> app-start}}
+<div class="page-head">
+  <div>
+    <p class="kicker mb-2"><span class="size-2 bg-accent-ink"></span>Sales</p>
+    <h1 class="page-title">Companies</h1>
+    <p class="mt-1 text-muted">Accounts, their health and who owns them</p>
+  </div>
+  <div class="flex flex-wrap gap-2">
+    <div class="seg" role="group" aria-label="Layout">
+      <button type="button" aria-pressed="true" data-layout="table">{{icon rows-3}}Table</button>
+      <button type="button" aria-pressed="false" data-layout="grid">{{icon layout-grid}}Cards</button>
+    </div>
+    <button type="button" class="btn-primary" data-open="company-modal">{{icon plus}}Add company</button>
+  </div>
+</div>
+
+<section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 grid-cols-1" aria-label="Account summary" data-co-stats></section>
+
+<div class="card mt-4">
+  <div class="flex flex-wrap items-center gap-2 border-b border-rule p-3 sm:p-4">
+    <div class="input-icon w-full sm:w-72">{{icon search}}<input type="search" class="input" placeholder="Search companies" aria-label="Search companies" data-search></div>
+    <label class="sr-only" for="co-status">Status</label>
+    <select id="co-status" class="select w-auto" data-filter="status"><option value="">All statuses</option><option>Customer</option><option>Prospect</option><option>Partner</option><option>Churned</option></select>
+    <label class="sr-only" for="co-ind">Industry</label>
+    <select id="co-ind" class="select w-auto" data-filter="industry"><option value="">All industries</option></select>
+  </div>
+  <div data-table></div>
+  <div class="grid gap-4 p-4 sm:grid-cols-2 sm:p-5 xl:grid-cols-3 2xl:grid-cols-4 grid-cols-1" data-grid hidden></div>
+</div>
+
+<dialog id="company-modal" class="modal" aria-labelledby="com-title">
+  <form data-demo-form="Company added to the demo workspace">
+    <div class="modal-head"><h2 id="com-title" class="text-lg font-semibold">Add company</h2><button type="button" class="icon-btn-sm" data-close aria-label="Close">{{icon x}}</button></div>
+    <div class="modal-body grid gap-4 sm:grid-cols-2 grid-cols-1">
+      <div class="sm:col-span-2"><label class="label" for="co-name">Company name</label><input type="text" id="co-name" class="input" required><p class="err" id="co-name-err" data-error-for="co-name" hidden></p></div>
+      <div><label class="label" for="co-domain">Website</label><input type="text" id="co-domain" class="input" placeholder="company.example"></div>
+      <div><label class="label" for="co-size">Employees</label><select id="co-size" class="select"><option>1–10</option><option>11–50</option><option>51–200</option><option>201–500</option><option>501–1,000</option><option>1,000+</option></select></div>
+    </div>
+    <div class="modal-foot"><button type="button" class="btn-outline" data-close>Cancel</button><button type="submit" class="btn-primary">Save company</button></div>
+  </form>
+</dialog>
+{{> app-end}}

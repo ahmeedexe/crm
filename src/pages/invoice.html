@@ -1,0 +1,13 @@
+<!--meta title="Invoice" description="Printable invoice with line items, tax and payment details." active="invoices" page="invoice"-->
+{{> app-start}}
+<div class="no-print mb-4 flex flex-wrap items-center justify-between gap-3">
+  <nav aria-label="Breadcrumb" class="text-[0.8125rem] text-muted"><ol class="flex items-center gap-1.5"><li><a href="invoices.html" class="hover:text-fg hover:underline">Invoices</a></li><li aria-hidden="true">/</li><li aria-current="page" class="text-fg" data-crumb>Invoice</li></ol></nav>
+  <div class="flex flex-wrap gap-2">
+    <button type="button" class="btn-outline" data-send>{{icon send-horizontal}}Send</button>
+    <button type="button" class="btn-outline" data-paid>{{icon circle-check}}Mark as paid</button>
+    <button type="button" class="btn-primary" data-print>{{icon printer}}Print or save PDF</button>
+  </div>
+</div>
+<h1 class="sr-only" data-inv-h1>Invoice</h1>
+<article class="paper mx-auto max-w-[880px]" aria-label="Invoice document" data-invoice></article>
+{{> app-end}}

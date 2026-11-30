@@ -1,0 +1,48 @@
+<!--meta title="Deal" description="Deal detail with stage tracker, line items, contacts, notes and files." active="deals" page="deal"-->
+{{> app-start}}
+<nav aria-label="Breadcrumb" class="mb-4 text-[0.8125rem] text-muted"><ol class="flex items-center gap-1.5"><li><a href="deals.html" class="hover:text-fg hover:underline">Deals</a></li><li aria-hidden="true">/</li><li aria-current="page" class="text-fg" data-crumb>Deal</li></ol></nav>
+
+<div class="page-head">
+  <div class="min-w-0">
+    <p class="mb-2 flex flex-wrap items-center gap-2" data-deal-badges></p>
+    <h1 class="page-title" data-deal-name>Deal</h1>
+    <p class="mt-1 text-muted" data-deal-sub></p>
+  </div>
+  <div class="flex flex-wrap gap-2">
+    <button type="button" class="btn-outline" data-mark="lost">{{icon circle-x}}Mark lost</button>
+    <button type="button" class="btn-accent" data-mark="won">{{icon trophy}}Mark won</button>
+  </div>
+</div>
+
+<section class="card card-pad" aria-labelledby="stage-h">
+  <h2 id="stage-h" class="sr-only">Stage</h2>
+  <ol class="grid gap-2 sm:grid-cols-4 grid-cols-1" data-stepper></ol>
+</section>
+
+<div class="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1fr)_360px] grid-cols-1">
+  <div class="min-w-0 space-y-4">
+    <section class="grid gap-4 sm:grid-cols-3 grid-cols-1" aria-label="Deal figures" data-deal-kpis></section>
+    <section class="card" aria-labelledby="li-h">
+      <div class="card-head"><h2 id="li-h" class="card-title">Line items</h2><span class="text-[0.8125rem] text-muted">Quote Q-<span data-quote>0</span></span></div>
+      <div class="table-wrap"><table class="table"><caption class="sr-only">Products in this deal</caption><thead><tr><th scope="col">Product</th><th scope="col" class="text-end">Qty</th><th scope="col" class="text-end">Unit price</th><th scope="col" class="text-end">Total</th></tr></thead><tbody data-lines></tbody><tfoot><tr><th scope="row" colspan="3" class="px-4 py-3 text-end font-semibold">Total</th><td class="px-4 py-3 text-end font-mono font-semibold" data-lines-total></td></tr></tfoot></table></div>
+    </section>
+    <section class="card" aria-labelledby="dn-h">
+      <div class="card-head"><h2 id="dn-h" class="card-title">Notes &amp; activity</h2></div>
+      <div class="p-5 sm:p-6">
+        <form class="mb-6 flex gap-3" data-note-form novalidate>
+          <span class="avatar av-0" aria-hidden="true">MO</span>
+          <div class="flex-1"><label for="dnote" class="sr-only">Add a note</label><textarea id="dnote" class="textarea min-h-20" required placeholder="Add a note for the team"></textarea><p class="err" id="dnote-err" data-error-for="dnote" hidden></p><div class="mt-2 flex justify-end"><button class="btn-primary btn-sm" type="submit">Post note</button></div></div>
+        </form>
+        <ol class="tl" data-deal-timeline></ol>
+      </div>
+    </section>
+  </div>
+  <div class="space-y-4">
+    <section class="card card-pad" aria-labelledby="dd-h"><h2 id="dd-h" class="kicker mb-4">Details</h2><dl class="space-y-3 text-[0.875rem]" data-deal-details></dl></section>
+    <section class="card" aria-labelledby="dp-h"><div class="card-head"><h2 id="dp-h" class="card-title">Buying committee</h2></div><ul class="divide-y divide-rule" data-deal-people></ul></section>
+    <section class="card" aria-labelledby="df-h"><div class="card-head"><h2 id="df-h" class="card-title">Files</h2><button type="button" class="btn-ghost btn-sm" data-upload>{{icon upload}}Upload</button></div>
+      <ul class="divide-y divide-rule" data-files></ul>
+    </section>
+  </div>
+</div>
+{{> app-end}}

@@ -1,0 +1,40 @@
+<aside id="sidebar" class="sidebar" aria-label="Main">
+  <div class="flex h-16 items-center gap-2.5 px-5">
+    <a href="index.html" class="flex items-center gap-2.5 rounded-lg" aria-label="Fernwick CRM home">
+      {{> logo}}
+      <span class="sb-label font-serif text-[1.5rem] leading-none tracking-tight">Fernwick</span>
+    </a>
+    <button type="button" class="icon-btn ms-auto text-side-muted hover:bg-white/8 hover:text-side-fg lg:hidden" data-sidebar-close aria-label="Close navigation">{{icon x}}</button>
+  </div>
+  <nav class="flex-1 overflow-y-auto px-3 pb-4 scrollbar-thin" aria-label="Primary">
+    <p class="sb-heading">Workspace</p>
+    <ul class="space-y-0.5">
+      <li><a class="sb-link" href="index.html" data-nav="dashboard" title="Dashboard">{{icon layout-dashboard}}<span class="sb-label">Dashboard</span></a></li>
+      <li><a class="sb-link" href="inbox.html" data-nav="inbox" title="Inbox">{{icon inbox}}<span class="sb-label">Inbox</span><span class="sb-count" data-count="inbox">6<span class="sr-only"> unread</span></span></a></li>
+      <li><a class="sb-link" href="calendar.html" data-nav="calendar" title="Calendar">{{icon calendar-days}}<span class="sb-label">Calendar</span></a></li>
+      <li><a class="sb-link" href="tasks.html" data-nav="tasks" title="Tasks">{{icon list-checks}}<span class="sb-label">Tasks</span><span class="sb-count" data-count="tasks">9<span class="sr-only"> open</span></span></a></li>
+    </ul>
+    <p class="sb-heading">Sales</p>
+    <ul class="space-y-0.5">
+      <li><a class="sb-link" href="contacts.html" data-nav="contacts" title="Contacts">{{icon contact-round}}<span class="sb-label">Contacts</span></a></li>
+      <li><a class="sb-link" href="companies.html" data-nav="companies" title="Companies">{{icon building-2}}<span class="sb-label">Companies</span></a></li>
+      <li><a class="sb-link" href="deals.html" data-nav="deals" title="Deals">{{icon square-kanban}}<span class="sb-label">Deals</span></a></li>
+      <li><a class="sb-link" href="invoices.html" data-nav="invoices" title="Invoices">{{icon receipt-text}}<span class="sb-label">Invoices</span></a></li>
+      <li><a class="sb-link" href="reports.html" data-nav="reports" title="Reports">{{icon chart-column-big}}<span class="sb-label">Reports</span></a></li>
+    </ul>
+    <p class="sb-heading">Organisation</p>
+    <ul class="space-y-0.5">
+      <li><a class="sb-link" href="team.html" data-nav="team" title="Team">{{icon users-round}}<span class="sb-label">Team</span></a></li>
+      <li><a class="sb-link" href="settings.html" data-nav="settings" title="Settings">{{icon settings}}<span class="sb-label">Settings</span></a></li>
+    </ul>
+    <div class="sb-hide mt-6 rounded-xl border border-white/10 bg-side-2 p-4">
+      <p class="font-serif text-lg leading-tight">Q4 target <em class="text-accent">is in sight.</em></p>
+      <p class="mt-1 text-[0.8125rem] text-side-muted">$1.18M of $1.4M booked</p>
+      <div class="progress mt-3 bg-white/10" role="progressbar" aria-label="Q4 target progress" aria-valuenow="84" aria-valuemin="0" aria-valuemax="100"><span class="bg-accent!" style="--w: 84%"></span></div>
+    </div>
+  </nav>
+  <div class="border-t border-white/10 p-3">
+    <button type="button" class="sb-link w-full max-lg:hidden" data-sidebar-collapse aria-pressed="false" title="Collapse sidebar">{{icon panel-left-close "sb-collapse-icon transition-transform"}}<span class="sb-label">Collapse sidebar</span></button>
+  </div>
+</aside>
+<div class="sb-backdrop" data-sidebar-close hidden></div>

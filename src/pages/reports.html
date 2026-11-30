@@ -1,0 +1,54 @@
+<!--meta title="Reports" description="Sales analytics: revenue, win rate, funnel conversion, lead sources and rep performance." active="reports" page="reports"-->
+{{> app-start}}
+<div class="page-head">
+  <div>
+    <p class="kicker mb-2"><span class="size-2 bg-accent-ink"></span>Analytics</p>
+    <h1 class="page-title">Reports</h1>
+    <p class="mt-1 text-muted">How the team is selling, and where deals stall</p>
+  </div>
+  <div class="flex flex-wrap gap-2">
+    <div class="seg" role="group" aria-label="Period">
+      <button type="button" aria-pressed="false" data-period="6">6 months</button>
+      <button type="button" aria-pressed="true" data-period="12">12 months</button>
+    </div>
+    <button type="button" class="btn-outline" data-export>{{icon download}}Export CSV</button>
+    <button type="button" class="btn-outline" data-print>{{icon printer}}Print</button>
+  </div>
+</div>
+
+<section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 grid-cols-1" aria-label="Summary" data-r-kpis></section>
+
+<div class="mt-4 grid gap-4 xl:grid-cols-3 grid-cols-1">
+  <section class="card xl:col-span-2" aria-labelledby="r1">
+    <div class="card-head"><div><h2 id="r1" class="card-title">Revenue by month</h2><p class="text-[0.8125rem] text-muted">New business and expansion, against target</p></div>
+      <div class="legend"><span><i class="sw bg-c1"></i>New business</span><span><i class="sw bg-c2"></i>Expansion</span><span><i class="inline-block h-0 w-4 border-t-2 border-dashed border-fg"></i>Target</span></div></div>
+    <div class="px-3 pb-3 pt-4 sm:px-5"><div data-chart="stacked"></div></div>
+  </section>
+  <section class="card" aria-labelledby="r2">
+    <div class="card-head"><h2 id="r2" class="card-title">Funnel conversion</h2></div>
+    <ol class="space-y-3 p-5 sm:p-6" data-funnel></ol>
+  </section>
+</div>
+
+<div class="mt-4 grid gap-4 xl:grid-cols-3 grid-cols-1">
+  <section class="card" aria-labelledby="r3">
+    <div class="card-head"><h2 id="r3" class="card-title">Win rate</h2><span class="text-[0.8125rem] text-muted">Rolling, by month</span></div>
+    <div class="px-3 pb-3 pt-4 sm:px-5"><div data-chart="winrate"></div></div>
+  </section>
+  <section class="card" aria-labelledby="r4">
+    <div class="card-head"><h2 id="r4" class="card-title">Lead sources</h2></div>
+    <div class="grid items-center gap-4 p-5 sm:grid-cols-2 sm:p-6 grid-cols-1"><div data-chart="donut"></div><ul class="space-y-2 text-[0.875rem]" data-sources></ul></div>
+  </section>
+  <section class="card" aria-labelledby="r5">
+    <div class="card-head"><h2 id="r5" class="card-title">Average sales cycle</h2><span class="text-[0.8125rem] text-muted">Days, by deal size</span></div>
+    <ul class="space-y-4 p-5 sm:p-6" data-cycle></ul>
+  </section>
+</div>
+
+<section class="card mt-4" aria-labelledby="r6">
+  <div class="card-head"><h2 id="r6" class="card-title">Rep performance</h2><span class="text-[0.8125rem] text-muted">Quarter to date</span></div>
+  <div class="table-wrap"><table class="table"><caption class="sr-only">Quota attainment by sales rep</caption>
+    <thead><tr><th scope="col">Rep</th><th scope="col" class="text-end">Won</th><th scope="col" class="text-end">Deals</th><th scope="col" class="text-end">Win rate</th><th scope="col" class="text-end">Avg. deal</th><th scope="col" class="w-64">Quota attainment</th></tr></thead>
+    <tbody data-reps></tbody></table></div>
+</section>
+{{> app-end}}

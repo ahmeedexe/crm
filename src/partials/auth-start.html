@@ -1,0 +1,9 @@
+{{> head}}
+<body data-page="{{page}}" class="min-h-dvh">
+<main id="main" class="grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] grid-cols-1">
+  <div class="flex flex-col px-6 py-8 sm:px-12 lg:px-16">
+    <div class="flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 rounded-lg">{{> logo}}<span class="font-serif text-[1.6rem] leading-none">Fernwick</span></a>
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch to dark theme">{{icon moon "size-[18px] dark:hidden"}}{{icon sun "hidden size-[18px] dark:block"}}</button>
+    </div>
+    <div class="mx-auto flex w-full max-w-[400px] flex-1 flex-col justify-center py-12">

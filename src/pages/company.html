@@ -1,0 +1,51 @@
+<!--meta title="Company" description="Company profile with contacts, deals, invoices and history." active="companies" page="company"-->
+{{> app-start}}
+<nav aria-label="Breadcrumb" class="mb-4 text-[0.8125rem] text-muted"><ol class="flex items-center gap-1.5"><li><a href="companies.html" class="hover:text-fg hover:underline">Companies</a></li><li aria-hidden="true">/</li><li aria-current="page" class="text-fg" data-crumb>Company</li></ol></nav>
+
+<div class="page-head items-center">
+  <div class="flex items-center gap-4">
+    <span data-co-logo></span>
+    <div>
+      <h1 class="page-title" data-co-name>Company</h1>
+      <p class="mt-1 flex flex-wrap items-center gap-2 text-muted" data-co-meta></p>
+    </div>
+  </div>
+  <div class="flex flex-wrap gap-2">
+    <button type="button" class="btn-outline" data-follow aria-pressed="false">{{icon star}}<span>Follow</span></button>
+    <a href="deals.html?new=1" class="btn-primary">{{icon plus}}New deal</a>
+  </div>
+</div>
+
+<section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 grid-cols-1" aria-label="Account metrics" data-co-kpis></section>
+
+<div class="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1fr)_360px] grid-cols-1">
+  <div class="min-w-0 space-y-4">
+    <section class="card" aria-labelledby="co-deals-h">
+      <div class="card-head"><h2 id="co-deals-h" class="card-title">Deals</h2></div>
+      <div class="table-wrap"><table class="table"><caption class="sr-only">Deals with this company</caption><thead><tr><th scope="col">Deal</th><th scope="col">Stage</th><th scope="col">Owner</th><th scope="col" class="text-end">Value</th><th scope="col">Close</th></tr></thead><tbody data-co-deals></tbody></table></div>
+    </section>
+    <section class="card" aria-labelledby="co-people-h">
+      <div class="card-head"><h2 id="co-people-h" class="card-title">People</h2><a href="contacts.html?new=1" class="btn-ghost btn-sm">{{icon user-plus}}Add</a></div>
+      <ul class="grid gap-px bg-rule sm:grid-cols-2 grid-cols-1" data-co-people></ul>
+    </section>
+    <section class="card" aria-labelledby="co-tl-h">
+      <div class="card-head"><h2 id="co-tl-h" class="card-title">Account history</h2></div>
+      <ol class="tl m-5 sm:m-6" data-co-timeline></ol>
+    </section>
+  </div>
+  <div class="space-y-4">
+    <section class="card card-pad" aria-labelledby="co-about-h">
+      <h2 id="co-about-h" class="kicker mb-4">Details</h2>
+      <dl class="space-y-3 text-[0.875rem]" data-co-details></dl>
+    </section>
+    <section class="card card-pad" aria-labelledby="co-health-h">
+      <h2 id="co-health-h" class="kicker mb-3">Account health</h2>
+      <div data-co-health></div>
+    </section>
+    <section class="card" aria-labelledby="co-inv-h">
+      <div class="card-head"><h2 id="co-inv-h" class="card-title">Invoices</h2><a href="invoices.html" class="btn-ghost btn-sm">All{{icon arrow-right}}</a></div>
+      <ul class="divide-y divide-rule" data-co-invoices></ul>
+    </section>
+  </div>
+</div>
+{{> app-end}}

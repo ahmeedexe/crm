@@ -1,0 +1,148 @@
+<!--meta title="Settings" description="Profile, workspace, notifications, billing and integrations settings." active="settings" page="settings"-->
+{{> app-start}}
+<div class="page-head">
+  <div>
+    <p class="kicker mb-2"><span class="size-2 bg-accent-ink"></span>Organisation</p>
+    <h1 class="page-title">Settings</h1>
+  </div>
+</div>
+<div class="grid gap-6 lg:grid-cols-[220px_minmax(0,1fr)] grid-cols-1">
+  <nav class="set-nav" aria-label="Settings sections">
+    <ul class="flex gap-1 overflow-x-auto pb-2 scrollbar-thin lg:flex-col lg:pb-0">
+      <li><a href="#profile" data-set="profile">{{icon user-round}}Profile</a></li>
+      <li><a href="#workspace" data-set="workspace">{{icon building}}Workspace</a></li>
+      <li><a href="#notifications" data-set="notifications">{{icon bell}}Notifications</a></li>
+      <li><a href="#billing" data-set="billing">{{icon credit-card}}Billing</a></li>
+      <li><a href="#integrations" data-set="integrations">{{icon blocks}}Integrations</a></li>
+    </ul>
+  </nav>
+
+  <div class="min-w-0">
+    <section id="profile" data-panel aria-labelledby="s-profile" tabindex="-1">
+      <form class="card" data-demo-form="Profile saved">
+        <div class="card-head"><div><h2 id="s-profile" class="card-title">Profile</h2><p class="text-[0.8125rem] text-muted">How you appear to your team</p></div></div>
+        <div class="card-pad grid gap-5">
+          <div class="flex flex-wrap items-center gap-4">
+            <span class="avatar avatar-xl av-0" aria-hidden="true">MO</span>
+            <div class="flex flex-wrap gap-2"><button type="button" class="btn-outline btn-sm" data-fake="Photo upload is a demo">{{icon upload}}Upload photo</button><button type="button" class="btn-ghost btn-sm">Remove</button></div>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2 grid-cols-1">
+            <div><label class="label" for="p-first">First name</label><input type="text" id="p-first" class="input" value="Mara" required autocomplete="given-name"><p class="err" id="p-first-err" data-error-for="p-first" hidden></p></div>
+            <div><label class="label" for="p-last">Last name</label><input type="text" id="p-last" class="input" value="Okafor" required autocomplete="family-name"><p class="err" id="p-last-err" data-error-for="p-last" hidden></p></div>
+            <div><label class="label" for="p-email">Email</label><input id="p-email" type="email" class="input" value="mara@fernwick.example" required autocomplete="email"><p class="err" id="p-email-err" data-error-for="p-email" hidden></p></div>
+            <div><label class="label" for="p-title">Job title</label><input type="text" id="p-title" class="input" value="Head of Sales" autocomplete="organization-title"></div>
+            <div><label class="label" for="p-tz">Time zone</label><select id="p-tz" class="select"><option>UTC−08:00 Pacific</option><option>UTC−05:00 Eastern</option><option selected>UTC+00:00 London</option><option>UTC+01:00 Central Europe</option><option>UTC+01:00 Tunis</option></select></div>
+            <div><label class="label" for="p-lang">Language</label><select id="p-lang" class="select"><option>English</option><option>Français</option><option>العربية</option><option>Español</option></select></div>
+          </div>
+          <div><label class="label" for="p-bio">Signature</label><textarea id="p-bio" class="textarea">Mara Okafor · Head of Sales, Fernwick</textarea><p class="hint">Added to emails you send from the inbox.</p></div>
+        </div>
+        <div class="modal-foot rounded-b-card"><button type="reset" class="btn-outline">Cancel</button><button type="submit" class="btn-primary">Save profile</button></div>
+      </form>
+    </section>
+
+    <section id="workspace" data-panel aria-labelledby="s-ws" hidden tabindex="-1">
+      <form class="card" data-demo-form="Workspace settings saved">
+        <div class="card-head"><div><h2 id="s-ws" class="card-title">Workspace</h2><p class="text-[0.8125rem] text-muted">Settings that apply to everyone</p></div></div>
+        <div class="card-pad grid gap-4 sm:grid-cols-2 grid-cols-1">
+          <div><label class="label" for="w-name">Workspace name</label><input type="text" id="w-name" class="input" value="Fernwick Demo Co." required><p class="err" id="w-name-err" data-error-for="w-name" hidden></p></div>
+          <div><label class="label" for="w-url">Workspace URL</label><div class="flex"><span class="grid place-items-center rounded-s-lg border border-e-0 border-rule-strong bg-sunk px-3 text-[0.875rem] text-muted">app.fernwick.example/</span><input type="text" id="w-url" class="input rounded-s-none" value="demo-co"></div></div>
+          <div><label class="label" for="w-cur">Currency</label><select id="w-cur" class="select"><option>USD — US dollar</option><option>EUR — Euro</option><option>GBP — Pound sterling</option><option>TND — Tunisian dinar</option></select></div>
+          <div><label class="label" for="w-fy">Fiscal year starts</label><select id="w-fy" class="select"><option>January</option><option>April</option><option>July</option><option>October</option></select></div>
+          <fieldset class="sm:col-span-2"><legend class="label">Pipeline stages</legend>
+            <ol class="flex flex-wrap gap-2" data-ws-stages></ol>
+          </fieldset>
+          <div class="sm:col-span-2 flex items-start justify-between gap-4 rounded-xl border border-rule p-4">
+            <div><label for="w-dedupe" class="font-semibold">Merge duplicate contacts automatically</label><p class="text-[0.8125rem] text-muted">Contacts with the same email address are merged nightly.</p></div>
+            <input id="w-dedupe" type="checkbox" role="switch" class="switch" checked>
+          </div>
+        </div>
+        <div class="modal-foot rounded-b-card"><button type="submit" class="btn-primary">Save workspace</button></div>
+      </form>
+      <div class="card mt-4 border-neg/40">
+        <div class="card-pad flex flex-wrap items-center justify-between gap-4">
+          <div><h3 class="font-semibold text-neg">Reset demo data</h3><p class="text-[0.875rem] text-muted">Clears stage moves and completed tasks saved in this browser.</p></div>
+          <button type="button" class="btn-danger" data-reset>Reset demo</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="notifications" data-panel aria-labelledby="s-notif" hidden tabindex="-1">
+      <form class="card" data-demo-form="Notification preferences saved">
+        <div class="card-head"><div><h2 id="s-notif" class="card-title">Notifications</h2><p class="text-[0.8125rem] text-muted">Choose what reaches you, and where</p></div></div>
+        <div class="table-wrap">
+          <table class="table">
+            <caption class="sr-only">Notification channels by event</caption>
+            <thead><tr><th scope="col">Event</th><th scope="col" class="text-center">Email</th><th scope="col" class="text-center">In app</th><th scope="col" class="text-center">Mobile push</th></tr></thead>
+            <tbody data-notif-matrix></tbody>
+          </table>
+        </div>
+        <div class="card-pad border-t border-rule">
+          <fieldset><legend class="label">Daily digest</legend>
+            <div class="grid gap-2 sm:grid-cols-3 grid-cols-1">
+              <label class="flex items-center gap-2 rounded-lg border border-rule p-3 text-[0.875rem] has-checked:border-fg"><input type="radio" name="digest" class="check" checked>8:00 AM</label>
+              <label class="flex items-center gap-2 rounded-lg border border-rule p-3 text-[0.875rem] has-checked:border-fg"><input type="radio" name="digest" class="check">12:00 PM</label>
+              <label class="flex items-center gap-2 rounded-lg border border-rule p-3 text-[0.875rem] has-checked:border-fg"><input type="radio" name="digest" class="check">Off</label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="modal-foot rounded-b-card"><button type="submit" class="btn-primary">Save preferences</button></div>
+      </form>
+    </section>
+
+    <section id="billing" data-panel aria-labelledby="s-bill" hidden tabindex="-1">
+      <h2 id="s-bill" class="sr-only">Billing</h2>
+      <div class="grid gap-4 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] grid-cols-1">
+        <div class="card overflow-hidden">
+          <div class="fern-lines bg-side p-6 text-side-fg">
+            <p class="kicker text-side-muted">Current plan</p>
+            <div class="mt-2 flex flex-wrap items-end justify-between gap-3"><p class="font-serif text-4xl">Growth</p><p class="font-mono text-[0.875rem] text-side-muted"><span class="font-serif text-3xl text-side-fg">$39</span> / seat / month</p></div>
+            <p class="mt-2 text-[0.875rem] text-side-muted">Billed annually · renews on <span data-renew>Mar 1, 2027</span></p>
+          </div>
+          <div class="card-pad space-y-4">
+            <div><div class="mb-1.5 flex justify-between text-[0.875rem]"><span>Seats</span><span class="font-mono">8 / 13</span></div><div class="progress" role="progressbar" aria-label="Seats used" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100"><span style="--w: 62%"></span></div></div>
+            <div><div class="mb-1.5 flex justify-between text-[0.875rem]"><span>Contacts</span><span class="font-mono">140 / 10,000</span></div><div class="progress" role="progressbar" aria-label="Contacts used" aria-valuenow="2" aria-valuemin="0" aria-valuemax="100"><span style="--w: 2%"></span></div></div>
+            <div><div class="mb-1.5 flex justify-between text-[0.875rem]"><span>File storage</span><span class="font-mono">3.1 / 25 GB</span></div><div class="progress" role="progressbar" aria-label="Storage used" aria-valuenow="12" aria-valuemin="0" aria-valuemax="100"><span style="--w: 12%"></span></div></div>
+            <div class="flex flex-wrap gap-2 pt-2"><button type="button" class="btn-primary" data-open="plans-modal">Change plan</button><button type="button" class="btn-outline" data-fake="Seats updated">Add seats</button></div>
+          </div>
+        </div>
+        <div class="card card-pad">
+          <p class="kicker mb-4">Payment method</p>
+          <div class="relative overflow-hidden rounded-xl bg-gradient-to-br from-[#173f34] to-[#0b1a16] p-5 text-[#e3ece6]">
+            <div class="flex items-start justify-between"><span class="font-serif text-xl">Fernwick</span>{{icon wifi "size-5 rotate-90 opacity-70"}}</div>
+            <p class="mt-8 font-mono tracking-[0.2em]">•••• •••• •••• 4242</p>
+            <div class="mt-4 flex justify-between text-[0.75rem] text-[#a5bcb2]"><span>MARA OKAFOR</span><span>EXP 08/29</span></div>
+          </div>
+          <p class="mt-3 text-[0.8125rem] text-muted">Demo card number. No real payment details are stored.</p>
+          <button type="button" class="btn-outline mt-4 w-full" data-fake="Payment method update is a demo">Update card</button>
+        </div>
+      </div>
+      <div class="card mt-4">
+        <div class="card-head"><h3 class="card-title">Billing history</h3></div>
+        <div class="table-wrap"><table class="table"><caption class="sr-only">Past subscription invoices</caption><thead><tr><th scope="col">Date</th><th scope="col">Description</th><th scope="col" class="text-end">Amount</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Receipt</span></th></tr></thead><tbody data-bill-history></tbody></table></div>
+      </div>
+    </section>
+
+    <section id="integrations" data-panel aria-labelledby="s-int" hidden tabindex="-1">
+      <div class="card">
+        <div class="card-head"><div><h2 id="s-int" class="card-title">Integrations</h2><p class="text-[0.8125rem] text-muted">Connect the tools your team already uses. These are demo switches.</p></div></div>
+        <ul class="grid gap-px bg-rule sm:grid-cols-2 grid-cols-1" data-integrations></ul>
+      </div>
+      <div class="card card-pad mt-4">
+        <h3 class="font-semibold">API key</h3>
+        <p class="text-[0.875rem] text-muted">Use this key to read and write CRM data from your own scripts.</p>
+        <div class="mt-3 flex flex-wrap gap-2"><label for="api-key" class="sr-only">API key</label><input type="text" id="api-key" class="input max-w-md flex-1 font-mono" value="fw_demo_7f3c9a1e5b2d4c8f" readonly><button type="button" class="btn-outline" data-copy="#api-key">{{icon copy}}Copy</button></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<dialog id="plans-modal" class="modal modal-lg" aria-labelledby="pl-title">
+  <div class="modal-head"><h2 id="pl-title" class="text-lg font-semibold">Choose a plan</h2><button type="button" class="icon-btn-sm" data-close aria-label="Close">{{icon x}}</button></div>
+  <div class="modal-body grid gap-3 sm:grid-cols-3 grid-cols-1">
+    <div class="rounded-xl border border-rule p-4"><p class="font-semibold">Starter</p><p class="mt-2 font-serif text-3xl">$15</p><p class="text-[0.8125rem] text-muted">per seat / month</p><ul class="mt-3 space-y-1 text-[0.8125rem]"><li>1 pipeline</li><li>2,000 contacts</li><li>Email support</li></ul><button type="button" class="btn-outline btn-sm mt-4 w-full" data-plan="Starter">Choose Starter</button></div>
+    <div class="rounded-xl border-2 border-fg p-4"><p class="flex items-center justify-between font-semibold">Growth <span class="badge" data-tone="brand">Current</span></p><p class="mt-2 font-serif text-3xl">$39</p><p class="text-[0.8125rem] text-muted">per seat / month</p><ul class="mt-3 space-y-1 text-[0.8125rem]"><li>5 pipelines</li><li>10,000 contacts</li><li>Reports &amp; exports</li></ul><button type="button" class="btn-primary btn-sm mt-4 w-full" disabled>Current plan</button></div>
+    <div class="rounded-xl border border-rule p-4"><p class="font-semibold">Scale</p><p class="mt-2 font-serif text-3xl">$79</p><p class="text-[0.8125rem] text-muted">per seat / month</p><ul class="mt-3 space-y-1 text-[0.8125rem]"><li>Unlimited pipelines</li><li>Unlimited contacts</li><li>SSO &amp; audit log</li></ul><button type="button" class="btn-outline btn-sm mt-4 w-full" data-plan="Scale">Choose Scale</button></div>
+  </div>
+  <p class="px-6 pb-5 text-[0.8125rem] text-muted">Plan names and prices are sample content for the demo.</p>
+</dialog>
+{{> app-end}}
